@@ -179,9 +179,11 @@ button{font:inherit;color:inherit}
 .teamc{border:2px solid var(--dg);background:#F1F7F3;border-radius:10px;padding:12px 14px;margin:8px 0 14px}
 .teamc>b{display:block;color:var(--dg);margin-bottom:8px}
 .fig+.teamc{margin:12px 28px}
-.gate{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:70;background:#fff;border-radius:14px;padding:24px 26px;width:min(480px,92vw);max-height:92vh;overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.gate{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:70;background:#fff;border-radius:14px;padding:26px 30px;width:min(680px,94vw);max-height:92vh;overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.3)}
 .gate h2{font:700 26px/1.15 "Roboto Slab",serif;margin:0 0 8px;color:var(--dg)}
 .gate p{margin:0 0 14px}
+.gate .gnote{font-size:14.5px;color:var(--mut);margin:-6px 0 14px}
+.gate h2{text-wrap:balance}
 .gate .field{max-width:none}
 #gscrim{z-index:65}
 .gtabs{display:flex;gap:6px;margin:0 0 14px}
@@ -277,12 +279,13 @@ button{font:inherit;color:inherit}
 </aside>
 <div class="scrim open" id="gscrim"></div>
 <div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gt">
-  <h2 id="gt">Welcome, volunteer</h2>
-  <p>Type your full name so your progress saves as you go. To pick up where you left off, on this device or another one, choose <b>Resume</b> and type the same name.</p>
-  <div class="gtabs" role="tablist"><button data-a="pgmode" data-v="new" class="on" role="tab">Start new</button><button data-a="pgmode" data-v="resume" role="tab">Resume</button></div>
+  <h2 id="gt">Welcome to the Culture of Care Readiness Mission</h2>
+  <p>At the University of Alberta, our Culture of Care means looking out for one another and ensuring everyone on campus feels safe, respected, and supported. Whether you are welcoming guests at an information booth, setting up an event, or helping behind the scenes, your well-being matters just as much as the work you do.</p>
+  <p>This 10–15 minute interactive orientation walks through five essential safety pillars before you begin your role. Click through each item on the checklist to review your rights, key campus hazards, and what to do in an emergency.</p>
   <form id="gform"><label class="field">Your full name<input id="gname" autocomplete="name" maxlength="80" required></label>
+  <p class="gnote">Your name saves your progress as you go. You can resume at any point, on any device, by typing the same name here.</p>
   <div id="gmsg" role="status"></div>
-  <div class="row"><button class="btn" type="submit" id="ggo">Start</button></div></form>
+  <div class="row"><button class="btn cta" type="submit" id="ggo">Start orientation</button></div></form>
   <button class="linkb" data-a="pgskip">Continue without saving progress</button>
 </div>
 <div class="toast" id="toast" role="status"></div>
@@ -555,24 +558,25 @@ async function progSave(){if(!progName||!SHEET_URL)return;
  catch(_){LS.set('coc-progress',{name:progName,state:progState()});progShowSaved('Saved on this device only (couldn’t reach the server)')}}
 async function progLookup(name){const r=await fetch(SHEET_URL+'?progress='+encodeURIComponent(name));const d=await r.json();if(!d||!d.ok)throw new Error('bad');return d}
 function gateMsg(m,k){$('#gmsg').innerHTML=m?`<div class="fb ${k||'info'}" style="margin:0 0 12px">${m}</div>`:''}
-function gateMode(v){progMode=v;document.querySelectorAll('.gtabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));$('#ggo').textContent=v==='new'?'Start':'Resume my progress';gateMsg('');$('#gname').focus()}
+function gateMode(){gateMsg('');$('#gname').focus()}
 function gateClose(){$('#gate').hidden=true;$('#gscrim').classList.remove('open')}
-function gateOpen(){$('#gate').hidden=false;$('#gscrim').classList.add('open');const l=LS.get('coc-progress',null);if(l&&l.name){$('#gname').value=l.name;gateMode('resume')}else gateMode('new')}
+function gateOpen(){$('#gate').hidden=false;$('#gscrim').classList.add('open');const l=LS.get('coc-progress',null);if(l&&l.name)$('#gname').value=l.name;gateMode()}
 function progBegin(name,state){progName=name;if(state){progApply(state)}else{Object.keys(ITEMS).forEach(reset);T.left=45;pad='';nm='';cur=1}
  if(!nm)nm=name;if(!LS.get('coc-name',''))LS.set('coc-name',name);gateClose();render();progShowSaved();progQueue()}
+var gFound=null;
 $('#gform').addEventListener('submit',async e=>{e.preventDefault();if(progBusy)return;const name=$('#gname').value.trim().replace(/\s+/g,' ');
  if(name.split(' ').length<2){gateMsg('Please type your full name (first and last), so you can find your progress again.','no');return}
- progBusy=true;$('#ggo').disabled=true;gateMsg('Checking…');
+ progBusy=true;$('#ggo').disabled=true;gateMsg('Checking for saved progress…');
  try{const d=await progLookup(name);
-  if(progMode==='new'){if(d.found){gateMsg(`Someone has already started with the name <b>${esc(d.name||name)}</b>. If that’s you, choose <b>Resume</b>. If not, add something to make your name unique, such as a middle initial or your department.`,'no')}else progBegin(name,null)}
-  else{if(d.found){progBegin(d.name||name,d.state);toast(`Welcome back, ${d.name||name}. Picking up at frame ${String(cur).padStart(2,'0')}.`)}
-   else{const l=LS.get('coc-progress',null);if(l&&nkey(l.name)===nkey(name)&&l.state){progBegin(l.name,l.state);toast('Restored the progress saved on this device.')}
-    else gateMsg('We couldn’t find saved progress for that name. Check the spelling (it must match what you typed the first time), or choose <b>Start new</b>.','no')}}}
+  if(d.found){gFound=d;gateMsg(`Welcome back! We found saved progress for <b>${esc(d.name||name)}</b>.<div class="row" style="margin:10px 0 0"><button type="button" class="btn" data-a="pgresume">Yes, resume my progress</button><button type="button" class="btn sec" data-a="pgnotme">That’s not me</button></div>`,'ok')}
+  else{const l=LS.get('coc-progress',null);if(l&&nkey(l.name)===nkey(name)&&l.state){progBegin(l.name,l.state);toast('Restored the progress saved on this device.')}else progBegin(name,null)}}
  catch(_){const l=LS.get('coc-progress',null);
-  if(progMode==='resume'&&l&&nkey(l.name)===nkey(name)&&l.state){progBegin(l.name,l.state);toast('Offline: restored the progress saved on this device.')}
-  else gateMsg('We couldn’t reach the progress server. You can try again in a moment, or continue without saving.','no')}
+  if(l&&nkey(l.name)===nkey(name)&&l.state){progBegin(l.name,l.state);toast('Offline: restored the progress saved on this device.')}
+  else gateMsg('We couldn’t reach the progress server. Try again in a moment, or continue without saving.','no')}
  progBusy=false;$('#ggo').disabled=false});
-function progAct(a,b){if(a==='pgmode')gateMode(b.dataset.v);else if(a==='pgskip'){progName=null;gateClose();progShowSaved()}else if(a==='pgswitch'){clearTimeout(progTimer);progSave();gateOpen()}}
+function progAct(a,b){if(a==='pgresume'&&gFound){const d=gFound;gFound=null;progBegin(d.name,d.state);toast(`Welcome back, ${d.name}. Picking up at frame ${String(cur).padStart(2,'0')}.`)}
+ else if(a==='pgnotme'){gFound=null;gateMsg('Someone else has already used this name. Please add something to make yours unique, such as a middle initial or your department, then click Start orientation.','no');$('#gname').focus()}
+ else if(a==='pgskip'){progName=null;gateClose();progShowSaved()}else if(a==='pgswitch'){clearTimeout(progTimer);progSave();gateOpen()}}
 if(SHEET_URL&&!TEAM)gateOpen();else gateClose();
 
 }
