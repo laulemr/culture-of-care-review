@@ -412,6 +412,7 @@ function render(){const F=FR[cur-1];stopT();
  const pass=total()>=80;
  $('#ttl').textContent=cur===10?(pass?'Mission complete: Culture of Care Steward':'Almost there: target your replays'):F.t;
  $('#quote').textContent=cur===10?(pass?'“Mission Complete! You are now an official U of A Culture of Care Steward. Exercise your rights, respect your peers, pause when uncertain, report every near miss, and watch out for your community every shift.”':'“Every expert started somewhere. Replay the pillars where you missed points, and the certificate unlocks at 80.”'):F.q;
+ {const h1=cur===1;$('#ttl').hidden=h1;$('#quote').hidden=h1;$('#quote').nextElementSibling.hidden=h1}
  $('#fig').innerHTML=fbBtn('Picture',1)+`<svg viewBox="0 0 960 540" role="img" aria-label="${esc(IMG[cur][1])}">${SC[cur]()}</svg>`+(cur===5&&!huntOver()?`<button class="btn gold start" data-a="hunt">${T.left<45?'Resume':'Start'} the 45-second audit</button>`:'');
  $('#fig').classList.toggle('hunt',false);
  renderTask();renderSide();meters();
