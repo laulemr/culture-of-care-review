@@ -259,7 +259,7 @@ button{font:inherit;color:inherit}
       <label class="field">Your comment<textarea id="fbtext" rows="5" maxlength="2000"></textarea></label>
       <p class="muted" style="margin:-6px 0 12px">Your comment saves automatically as you type. No need to submit.</p><div class="row"><button class="btn" data-a="fbclose">Done</button><button class="btn sec" data-a="fbcopy">Copy comment</button></div>
       <div id="fbmsg" role="status"></div>
-      <h3>Your saved comments</h3><div id="fbmine"><p class="muted">Nothing saved yet.</p></div>
+      <h3>Your comments on this frame</h3><div id="fbmine"><p class="muted">Nothing saved yet.</p></div>
     </div>
   </div>
 </aside>
@@ -478,7 +478,7 @@ async function fbLoadTeam(){if(!TEAM||!SHEET_URL)return;const bar=$('#teambar');
   $('#teammsg').textContent=`Team view: ${teamRows.length} comment${teamRows.length===1?'':'s'} so far. Each item’s comments show right below it.`}
  catch(e){teamRows=null;$('#teammsg').textContent='Team view: couldn’t load comments. Check that the newest script is deployed and the link is complete.'}
  fbDecorate();if($('#fbd').classList.contains('open'))fbTeamItem()}
-function fbRender(){const m=mine.slice().reverse();$('#fbmine').innerHTML=m.length?m.map(fbCard).join(''):'<p class="muted">Nothing saved yet.</p>'}
+function fbRender(){const m=mine.filter(x=>+x.frame===cur).reverse();$('#fbmine').innerHTML=m.length?m.map(fbCard).join(''):'<p class="muted">Nothing saved on this frame yet.</p>'}
 async function fbSend(body){if(!SHEET_URL)throw new Error('nourl');
  await fetch(SHEET_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)})}
 function fbQueue(){clearTimeout(fbTimer);fbMsg('Saving as you type…');fbTimer=setTimeout(fbFlush,900)}
@@ -496,7 +496,7 @@ $('#fbtext').addEventListener('input',fbQueue);
 $('#fbname').addEventListener('input',()=>{if(fbDraft||$('#fbtext').value.trim())fbQueue();else LS.set('coc-name',$('#fbname').value.trim().slice(0,80))});
 function fbWho(){const n=LS.get('coc-name','');$('#fbwhon').textContent=n;$('#fbwho').hidden=!n;$('#fbnamef').hidden=!!n}
 function fbShow(open){if(!open&&$('#fbd').classList.contains('open')){fbFlush().then(fbReset)}
- $('#fbd').classList.toggle('open',open);$('#fbscrim').classList.toggle('open',open);$('#fbd').setAttribute('aria-hidden',!open);if(open){fbOn();fbWho();fbTeamItem();$('#fbtext').focus()}}
+ $('#fbd').classList.toggle('open',open);$('#fbscrim').classList.toggle('open',open);$('#fbd').setAttribute('aria-hidden',!open);if(open){fbOn();fbWho();fbTeamItem();fbRender();$('#fbtext').focus()}}
 async function fbAct(a,b){
  if(a==='fbopen'){await fbFlush();fbReset();fbT=b.dataset.t||'General comment';fbMsg('');fbShow(true)}
  else if(a==='fbclose')fbShow(false);
