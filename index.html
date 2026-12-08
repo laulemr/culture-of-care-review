@@ -445,7 +445,7 @@ render();
 
 /* ---------- reviewer feedback (sent to the team's Google Sheet) ---------- */
 /* Paste the Google Apps Script web-app URL between the quotes below. */
-const SHEET_URL='';
+const SHEET_URL='https://script.google.com/macros/s/AKfycbzeWEfhWJo--kP04U8yOO9DHsSgtah1KziCiKn53dakdSpm2HfC54q9tTjzGNI4PjnNxg/exec';
 let fbT='General comment',mine=[],fbDraft=null,fbTimer=null,fbChain=Promise.resolve();
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(_){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(_){}}};
 let reviewer=LS.get('coc-reviewer',null);if(!reviewer){reviewer='r-'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);LS.set('coc-reviewer',reviewer)}
