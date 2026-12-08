@@ -341,7 +341,7 @@ const FR=[
    F4.forEach((c,j)=>{if(st[c.id].done)h+=`<div class="card past"><b>${st[c.id].pts?'✓':'↺'} ${ANS[c.id]==='green'?'Green light':'Pause'}</b> · ${c.s}</div>`;else if(j===i)h+=`<div class="card"><p style="font-weight:500">${c.s}</p><div class="tags">${c.t.map(t=>`<span class="tag ${t[0]?'':'x'}">${t[0]?'✓':'✕'} ${t[1]}</span>`).join('')}</div>${choices(c.id,[['green','Green light: safe to start'],['pause','Pause: check with my coordinator']])}</div>`});
    if(i>0&&st[F4[i-1].id].fb)h=h.replace('<div class="card"><p','<div class="fb ok" style="margin:0 0 12px">'+st[F4[i-1].id].fb.m+'</div><div class="card"><p');
    if(i<0)h+=fbx('f4c');return h}},
- {n:5,step:3,k:'Frame 05 · Pillar 3A · Hazard identification · about 2.5 min',t:'Campus event hazard audit',q:'“Eagle eye check! Spot the 3 hazards lurking around this event booth before guests arrive. Identify trip hazards, blocked egress, and thermal or liquid risks to ensure everyone’s safety.”',
+ {n:5,step:3,k:'Frame 05 · Pillar 3A · Hazard identification · about 2.5 min',t:'Campus event hazard audit',q:'“Eagle eye check! Spot the 3 hazards lurking around this event booth before guests arrive. Identify trip hazards, blocked egress, and thermal or liquid risks to ensure everyone’s safety.”\n\nPress Start, then click directly on the picture wherever you spot a hazard. Each hazard you find gets a numbered pin.',
   task:()=>{const found=HZ.filter(h=>st[h.id].done).length,over=found===3;
    let h=`<div class="row"><span class="pill ${T.left<=10&&!over?'r':'y'}" id="tm">⏱ 0:${String(T.left).padStart(2,'0')}</span><span class="pill ${over?'g':''}">Hazards cleared: ${found} / 3</span></div>`;
    const last=HZ.slice().reverse().find(x=>st[x.id].fb);
