@@ -282,7 +282,7 @@ button{font:inherit;color:inherit}
   <h2 id="gt">Welcome to the Culture of Care Readiness Mission</h2>
   <p>At the University of Alberta, our Culture of Care means looking out for one another and ensuring everyone on campus feels safe, respected, and supported. Whether you are welcoming guests at an information booth, setting up an event, or helping behind the scenes, your well-being matters just as much as the work you do.</p>
   <p>This 10–15 minute interactive orientation walks through five essential safety pillars before you begin your role. Click through each item on the checklist to review your rights, key campus hazards, and what to do in an emergency.</p>
-  <form id="gform"><label class="field">Your full name<input id="gname" autocomplete="name" maxlength="80" required></label>
+  <form id="gform"><label class="field">Your full name<input id="gname" autocomplete="name" maxlength="80" required></label><label class="field">Confirm your full name<input id="gname2" autocomplete="off" maxlength="80" required></label>
   <p class="gnote">Your name saves your progress as you go. You can resume at any point, on any device, by typing the same name here.</p>
   <div id="gmsg" role="status"></div>
   <div class="row"><button class="btn cta" type="submit" id="ggo">Start orientation</button></div></form>
@@ -561,12 +561,13 @@ async function progLookup(name){const r=await fetch(SHEET_URL+'?progress='+encod
 function gateMsg(m,k){$('#gmsg').innerHTML=m?`<div class="fb ${k||'info'}" style="margin:0 0 12px">${m}</div>`:''}
 function gateMode(){gateMsg('');$('#gname').focus()}
 function gateClose(){$('#gate').hidden=true;$('#gscrim').classList.remove('open')}
-function gateOpen(){$('#gate').hidden=false;$('#gscrim').classList.add('open');const l=LS.get('coc-progress',null);if(l&&l.name)$('#gname').value=l.name;gateMode()}
+function gateOpen(){$('#gate').hidden=false;$('#gscrim').classList.add('open');const l=LS.get('coc-progress',null);$('#gname2').value='';if(l&&l.name)$('#gname').value=l.name;gateMode()}
 function progBegin(name,state){progName=name;if(state){progApply(state)}else{Object.keys(ITEMS).forEach(reset);T.left=45;pad='';nm='';cur=1}
  if(!nm)nm=name;if(!LS.get('coc-name',''))LS.set('coc-name',name);gateClose();render();progShowSaved();progQueue()}
 var gFound=null;
 $('#gform').addEventListener('submit',async e=>{e.preventDefault();if(progBusy)return;const name=$('#gname').value.trim().replace(/\s+/g,' ');
  if(name.split(' ').length<2){gateMsg('Please type your full name (first and last), so you can find your progress again.','no');return}
+ if(nkey($('#gname2').value)!==nkey(name)){gateMsg('The two names don’t match. Please check the spelling and type the same full name in both fields.','no');$('#gname2').focus();return}
  progBusy=true;$('#ggo').disabled=true;gateMsg('Checking for saved progress…');
  try{const d=await progLookup(name);
   if(d.found){gFound=d;gateMsg(`Welcome back! We found saved progress for <b>${esc(d.name||name)}</b>.<div class="row" style="margin:10px 0 0"><button type="button" class="btn" data-a="pgresume">Yes, resume my progress</button><button type="button" class="btn sec" data-a="pgnotme">That’s not me</button></div>`,'ok')}
