@@ -394,7 +394,7 @@ function render(){const F=FR[cur-1];stopT();
  $('#next').textContent=cur===9?'See my results →':'Continue →';
  $('#dots').innerHTML=`<span>Frame ${String(cur).padStart(2,'0')} of 10</span>`+FR.map(f=>`<button class="dot ${f.n===cur?'on':''}" data-a="go" data-v="${f.n}" aria-label="Go to frame ${f.n}"></button>`).join('');
 }
-function go(n){cur=Math.max(1,Math.min(10,n));render();fbOn();$('#stage').scrollIntoView({block:'start',behavior:'smooth'})}
+function go(n){cur=Math.max(1,Math.min(10,n));render();fbOn();fbRender();$('#stage').scrollIntoView({block:'start',behavior:'smooth'})}
 
 /* ---------- hazard hunt ---------- */
 const huntOver=()=>HZ.every(h=>st[h.id].done);
