@@ -15,6 +15,7 @@ function doPost(e) {
   lock.waitLock(10000);
   try {
     const d = JSON.parse(e.postData.contents || '{}');
+    if (d.action === 'progress') return saveProgress(d);
     const id = String(d.id || '').slice(0, 40);
     if (!id) return out({ ok: false, error: 'missing id' });
 
@@ -63,6 +64,7 @@ function doPost(e) {
 }
 
 function doGet(e) {
+  if (e && e.parameter && e.parameter.progress !== undefined) return getProgress(e.parameter.progress);
   const key = e && e.parameter && e.parameter.key;
   if (!key) return out({ ok: true, info: 'Culture of Care feedback endpoint is running.' });
   if (key !== VIEW_KEY) return out({ ok: false, error: 'wrong key' });
@@ -98,4 +100,55 @@ function clean(v, max) {
 
 function out(o) {
   return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
+}
+
+/* ---------- learner progress (save and resume by full name) ---------- */
+const PROGRESS_SHEET = 'Progress';
+
+function nameKey(n) {
+  return String(n || '').trim().toLowerCase().replace(/\s+/g, ' ').slice(0, 80);
+}
+
+function progressSheet() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let sh = ss.getSheetByName(PROGRESS_SHEET);
+  if (!sh) {
+    sh = ss.insertSheet(PROGRESS_SHEET);
+    sh.appendRow(['Name key', 'Full name', 'Last saved', 'Score', 'Current frame', 'Progress data']);
+    sh.setFrozenRows(1);
+    sh.getRange(1, 1, 1, 6).setFontWeight('bold');
+  }
+  return sh;
+}
+
+function findProgressRow(sh, key) {
+  const last = sh.getLastRow();
+  if (last < 2) return -1;
+  const keys = sh.getRange(2, 1, last - 1, 1).getValues().map(r => String(r[0]));
+  const i = keys.indexOf(key);
+  return i >= 0 ? i + 2 : -1;
+}
+
+function saveProgress(d) {
+  const key = nameKey(d.name);
+  if (!key) return out({ ok: false, error: 'missing name' });
+  const sh = progressSheet();
+  const row = findProgressRow(sh, key);
+  const data = JSON.stringify(d.state || {}).slice(0, 45000);
+  const values = [key, clean(d.name, 80), new Date(), Number(d.score) || 0, Number(d.frame) || 1, data];
+  if (row > 0) sh.getRange(row, 1, 1, values.length).setValues([values]);
+  else sh.appendRow(values);
+  return out({ ok: true });
+}
+
+function getProgress(name) {
+  const key = nameKey(name);
+  if (!key) return out({ ok: false, error: 'missing name' });
+  const sh = progressSheet();
+  const row = findProgressRow(sh, key);
+  if (row < 0) return out({ ok: true, found: false });
+  const r = sh.getRange(row, 1, 1, 6).getValues()[0];
+  let state = {};
+  try { state = JSON.parse(r[5]); } catch (err) {}
+  return out({ ok: true, found: true, name: String(r[1]), saved: r[2] instanceof Date ? r[2].toISOString() : '', state: state });
 }
