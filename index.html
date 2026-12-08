@@ -172,6 +172,13 @@ button{font:inherit;color:inherit}
 .guide{background:#FFF8E6;border-bottom:1px solid #F2D27A;padding:12px 28px;font-size:15px;display:flex;gap:10px;align-items:flex-start}
 .guide b{display:block}
 .fbwho{margin:0 0 14px;font-size:15px}.fbwho button{border:0;background:none;color:var(--g);font-weight:700;text-decoration:underline;cursor:pointer;min-height:36px}
+.fbq .cnt{background:var(--dg);color:#fff;border-radius:999px;padding:1px 8px;font-size:12.5px;margin-left:2px}
+.teambar{background:var(--dg);color:#fff;padding:10px 28px;font-size:15px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.teambar button{border:1.5px solid rgba(255,255,255,.6);background:transparent;color:#fff;border-radius:8px;min-height:36px;padding:0 12px;font-weight:700;cursor:pointer}
+#fbteam{margin-bottom:18px}
+.teamc{border:2px solid var(--dg);background:#F1F7F3;border-radius:10px;padding:12px 14px;margin:8px 0 14px}
+.teamc>b{display:block;color:var(--dg);margin-bottom:8px}
+.fig+.teamc{margin:12px 28px}
 .fbtg{font-weight:700;color:var(--dg)}
 .field textarea{font:16px/1.5 Roboto,sans-serif;padding:10px 12px;border:2px solid var(--line);border-radius:8px;resize:vertical;min-height:120px}
 .field textarea:focus{border-color:var(--g);outline:none}
@@ -211,6 +218,7 @@ button{font:inherit;color:inherit}
     <nav class="steps" id="steps"></nav>
   </aside>
   <main class="stage" id="stage">
+    <div class="teambar" id="teambar" hidden><span id="teammsg"></span><button data-a="fbteamrefresh">Refresh</button></div>
     <div class="guide"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#275D38" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:2px"><path d="M4 5h16v11H9l-5 4z"/></svg><span><b>You’re reviewing this module.</b>Work through each frame as a volunteer would. Wherever you see a yellow “Click to leave feedback” button (on the green text box, the picture and each question), click it to tell us what works or what to change. Use the button at the bottom right for general comments.</span></div>
     <div class="st-head">
       <div class="kick" id="kick"></div>
@@ -246,7 +254,7 @@ button{font:inherit;color:inherit}
   <div class="dr-h"><div><h2 id="fbt">Reviewer feedback</h2><p>Comments go straight to the module team. No sign-in needed.</p></div><button class="x" data-a="fbclose" aria-label="Close feedback">✕</button></div>
   <div class="dr-b">
     <div id="fbleave">
-      <p class="fbon" id="fbon"></p>
+      <p class="fbon" id="fbon"></p><div id="fbteam" hidden><h3>Team comments on this item</h3><div id="fbitem"></div></div>
       <p class="fbwho" id="fbwho" hidden>Commenting as <b id="fbwhon"></b> <button data-a="fbchg">Change name</button></p><label class="field" id="fbnamef">Your name or role (you only enter this once)<input id="fbname" maxlength="80" autocomplete="name"></label>
       <label class="field">Your comment<textarea id="fbtext" rows="5" maxlength="2000"></textarea></label>
       <p class="muted" style="margin:-6px 0 12px">Your comment saves automatically as you type. No need to submit.</p><div class="row"><button class="btn" data-a="fbclose">Done</button><button class="btn sec" data-a="fbcopy">Copy comment</button></div>
@@ -373,7 +381,7 @@ function renderSide(){const F=FR[cur-1];let done=0;
   return `<button class="${c}" data-a="go" data-v="${f}" ${F.step===n?'aria-current="step"':''}><span class="ic">${ic}</span><span><span class="t">${t}</span><span class="s">${s}</span></span></button>`}).join('');
  $('#sidesum').textContent=`${done} of 5 pillars complete · goal 80 pts`;}
 function meters(){const s=total();$('#sc').textContent=s;$('#ringc').setAttribute('stroke-dashoffset',87.96*(1-s/100));$('#mu').textContent=s>=80?' — Mastery Unlocked':''}
-function renderTask(){$('#task').innerHTML=FR[cur-1].task();if(cur===5)pins();const n=$('#nm');if(n)n.addEventListener('input',e=>{nm=e.target.value;$('#cn').textContent=nm||'Volunteer name'})}
+function renderTask(){$('#task').innerHTML=FR[cur-1].task();if(typeof fbDecorate==='function')fbDecorate();if(cur===5)pins();const n=$('#nm');if(n)n.addEventListener('input',e=>{nm=e.target.value;$('#cn').textContent=nm||'Volunteer name'})}
 function render(){const F=FR[cur-1];stopT();
  $('#kick').textContent=F.k;
  const pass=total()>=80;
@@ -456,6 +464,20 @@ const fbWhen=t=>{const d=new Date(t);return isNaN(d)?'':d.toLocaleString('en-CA'
 function fbOn(){$('#fbon').textContent=`Commenting on ${fbFrame(cur)} · ${fbT}`}
 function fbMsg(m,k){$('#fbmsg').innerHTML=m?`<div class="fb ${k||'info'}">${esc(m)}</div>`:''}
 function fbCard(it){return `<div class="fbc"><div class="m"><span>${esc(fbFrame(Math.min(10,Math.max(1,+it.frame||1))))} · ${esc(fbWhen(it.at))}</span><button data-a="fbdel" data-v="${esc(it.id)}">Delete</button></div>${it.target?`<div class="fbtg">${esc(it.target)}</div>`:''}<p>${esc(it.text)}</p></div>`}
+/* team view: open the site with #team-<key from the Apps Script> to see everyone's comments */
+var TEAM=(location.hash.match(/^#team-([\w-]{8,64})$/)||[])[1]||'';var teamRows=null;
+const fbKey=(f,t)=>f+'|'+t;
+function fbDecorate(){if(!teamRows)return;const c={};teamRows.forEach(r=>{const k=fbKey(+r.frame,r.target);c[k]=(c[k]||0)+1});
+ document.querySelectorAll('.teamc').forEach(x=>x.remove());
+ document.querySelectorAll('.fbq').forEach(b=>{const rs=teamRows.filter(r=>+r.frame===cur&&r.target===b.dataset.t);if(rs.length){const box=document.createElement('div');box.className='teamc';box.innerHTML=`<b>Reviewer comments (${rs.length})</b>`+rs.map(r=>`<div class="fbc"><div class="m"><span><span class="w">${esc(r.name||'Reviewer')}</span> · ${esc(fbWhen(r.updated))}</span></div><p>${esc(r.text)}</p></div>`).join('');const anchor=b.closest('.fbrow')||b.closest('.fig')||b;anchor.after(box)}
+  const n=rs.length;let el=b.querySelector('.cnt');if(!el){el=document.createElement('span');el.className='cnt';b.appendChild(el)}el.textContent=n+(n===1?' comment':' comments');el.hidden=!n})}
+function fbTeamItem(){if(!teamRows){$('#fbteam').hidden=true;return}const rs=teamRows.filter(r=>+r.frame===cur&&r.target===fbT);$('#fbteam').hidden=false;
+ $('#fbitem').innerHTML=rs.length?rs.map(r=>`<div class="fbc"><div class="m"><span><span class="w">${esc(r.name||'Reviewer')}</span> · ${esc(fbWhen(r.updated))}</span></div><p>${esc(r.text)}</p></div>`).join(''):'<p class="muted">No comments on this item yet.</p>'}
+async function fbLoadTeam(){if(!TEAM||!SHEET_URL)return;const bar=$('#teambar');bar.hidden=false;$('#teammsg').textContent='Loading team comments…';
+ try{const r=await fetch(SHEET_URL+'?key='+encodeURIComponent(TEAM));const d=await r.json();if(!d.ok||!Array.isArray(d.rows))throw new Error(d.error||'bad');teamRows=d.rows;
+  $('#teammsg').textContent=`Team view: ${teamRows.length} comment${teamRows.length===1?'':'s'} so far. Each item’s comments show right below it.`}
+ catch(e){teamRows=null;$('#teammsg').textContent='Team view: couldn’t load comments. Check that the newest script is deployed and the link is complete.'}
+ fbDecorate();if($('#fbd').classList.contains('open'))fbTeamItem()}
 function fbRender(){const m=mine.slice().reverse();$('#fbmine').innerHTML=m.length?m.map(fbCard).join(''):'<p class="muted">Nothing saved yet.</p>'}
 async function fbSend(body){if(!SHEET_URL)throw new Error('nourl');
  await fetch(SHEET_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)})}
@@ -474,17 +496,18 @@ $('#fbtext').addEventListener('input',fbQueue);
 $('#fbname').addEventListener('input',()=>{if(fbDraft||$('#fbtext').value.trim())fbQueue();else LS.set('coc-name',$('#fbname').value.trim().slice(0,80))});
 function fbWho(){const n=LS.get('coc-name','');$('#fbwhon').textContent=n;$('#fbwho').hidden=!n;$('#fbnamef').hidden=!!n}
 function fbShow(open){if(!open&&$('#fbd').classList.contains('open')){fbFlush().then(fbReset)}
- $('#fbd').classList.toggle('open',open);$('#fbscrim').classList.toggle('open',open);$('#fbd').setAttribute('aria-hidden',!open);if(open){fbOn();fbWho();$('#fbtext').focus()}}
+ $('#fbd').classList.toggle('open',open);$('#fbscrim').classList.toggle('open',open);$('#fbd').setAttribute('aria-hidden',!open);if(open){fbOn();fbWho();fbTeamItem();$('#fbtext').focus()}}
 async function fbAct(a,b){
  if(a==='fbopen'){await fbFlush();fbReset();fbT=b.dataset.t||'General comment';fbMsg('');fbShow(true)}
  else if(a==='fbclose')fbShow(false);
+ else if(a==='fbteamrefresh')fbLoadTeam();
  else if(a==='fbchg'){$('#fbwho').hidden=true;$('#fbnamef').hidden=false;$('#fbname').focus()}
  else if(a==='fbcopy'){const t=$('#fbtext').value.trim();if(!t)return;const txt=`${fbFrame(cur)} · ${fbT}\n${t}`;try{await navigator.clipboard.writeText(txt);toast('Comment copied')}catch(_){toast('Copy was blocked; select the text and copy it')}}
  else if(a==='fbdel'){const id=b.dataset.v;if(fbDraft&&fbDraft.id===id){clearTimeout(fbTimer);fbReset()}mine=mine.filter(x=>x.id!==id);LS.set('coc-mine',mine);fbRender();
   try{await fbSend({action:'delete',id});toast('Comment deleted')}catch(_){toast('Removed here; the sheet couldn’t be reached')}}
 }
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#fbd').classList.contains('open'))fbShow(false)});
-fbRender();
+fbRender();fbLoadTeam();
 }
 </script>
 </body>

@@ -5,6 +5,8 @@
  * Each comment becomes one row; edits to the same comment update that row.
  */
 const SHEET_NAME = 'Feedback';
+// Secret for the team view link. Anyone with this key can read all comments, so share the team link only with your team.
+const VIEW_KEY = 'PASTE-YOUR-SECRET-KEY-HERE';
 const HEADERS = ['Comment ID', 'First saved', 'Last updated', 'Reviewer name', 'Reviewer ID',
                  'Frame', 'Frame title', 'Item', 'Comment'];
 
@@ -60,8 +62,19 @@ function doPost(e) {
   }
 }
 
-function doGet() {
-  return out({ ok: true, info: 'Culture of Care feedback endpoint is running.' });
+function doGet(e) {
+  const key = e && e.parameter && e.parameter.key;
+  if (!key) return out({ ok: true, info: 'Culture of Care feedback endpoint is running.' });
+  if (key !== VIEW_KEY) return out({ ok: false, error: 'wrong key' });
+  const sh = getSheet();
+  const last = sh.getLastRow();
+  const vals = last > 1 ? sh.getRange(2, 1, last - 1, HEADERS.length).getValues() : [];
+  const rows = vals.map(r => ({
+    id: String(r[0]), updated: r[2] instanceof Date ? r[2].toISOString() : String(r[2]),
+    name: String(r[3]), frame: Number(r[5]) || 0, frameTitle: String(r[6]),
+    target: String(r[7]), text: String(r[8]).replace(/^'/, '')
+  }));
+  return out({ ok: true, rows: rows });
 }
 
 function getSheet() {
