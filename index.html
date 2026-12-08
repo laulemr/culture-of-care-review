@@ -83,7 +83,7 @@ button{font:inherit;color:inherit}
 .clue b{display:block;color:#2C5282;font-size:13px}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}
 .tag{font-size:13px;font-weight:500;border-radius:999px;padding:3px 10px;background:#E3F1E8;color:#0F3A1F;white-space:nowrap}
-.tag.x{background:#FCEBE7;color:#6E2416}
+.tag.tx{background:#FCEBE7;color:#6E2416}
 .card{border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:12px}
 .card.past{background:#FAFBFA;font-size:15px}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
@@ -362,10 +362,9 @@ const FR=[
  {n:3,step:1,k:'Frame 03 · Pillar 1B · Statutory rights and harassment · about 1 min',t:'Right to Refuse and Duty to Respect',q:'“You have the legal Right to Refuse Dangerous Work without fear of reprisal. A Culture of Care also imposes a shared legal duty: respecting every peer and visitor by preventing workplace violence and harassment.”',
   task:()=>`<h3>Sam asks Malik to push the overloaded cart down the ramp, fast, before guests arrive. What should Malik do?</h3><div class="clues"><div class="clue"><b>Clue</b>The boxes are stacked above his head on a hand truck, and they’re already shifting.</div></div>${choices('f3',[['a','Push the overloaded cart anyway'],['b','Politely refuse and ask Sam to rebalance the load'],['c','Walk away without saying anything']])}`},
  {n:4,step:2,k:'Frame 04 · Pillar 2 · Hazard assessment and scope · about 1.5 min',t:'Pre-shift gatekeeper: green light or pause?',q:'“Before starting any shift: do you have the specific training and assessment required? General orientation clears you for general event duties, never for unauthorized lab access, heavy machinery, or un-assessed high-risk tasks. When in doubt, pause and check.”',
-  task:()=>{const i=F4.findIndex(c=>!st[c.id].done);let h=`<div class="row"><span class="pill ${i<0?'g':''}">Scenario ${i<0?3:i+1} of 3</span></div>`;
-   F4.forEach((c,j)=>{if(st[c.id].done)h+=`<div class="card past"><b>${st[c.id].pts?'✓':'↺'} ${ANS[c.id]==='green'?'Green light':'Pause'}</b> · ${c.s}</div>`;else if(j===i)h+=`<div class="card"><p style="font-weight:500">${c.s}</p><div class="tags">${c.t.map(t=>`<span class="tag ${t[0]?'':'x'}">${t[0]?'✓':'✕'} ${t[1]}</span>`).join('')}</div>${choices(c.id,[['green','Green light: safe to start'],['pause','Pause: check with my coordinator']])}</div>`});
-   if(i>0&&st[F4[i-1].id].fb)h=h.replace('<div class="card"><p','<div class="fb ok" style="margin:0 0 12px">'+st[F4[i-1].id].fb.m+'</div><div class="card"><p');
-   if(i<0)h+=fbx('f4c');return h}},
+  task:()=>{const n=F4.filter(c=>st[c.id].done).length;let h=`<div class="row"><span class="pill ${n===3?'g':''}">${n} of 3 scenarios answered</span></div><p>Decide each of the 3 scenarios below: <b>Green light</b> or <b>Pause</b>.</p>`;
+   F4.forEach((c,j)=>{h+=`<div class="card" id="card-${c.id}"><h3 style="font-size:17px">Scenario ${j+1}</h3><p style="font-weight:500">${c.s}</p><div class="tags">${c.t.map(t=>`<span class="tag ${t[0]?'':'tx'}">${t[0]?'✓':'✕'} ${t[1]}</span>`).join('')}</div>${choices(c.id,[['green','Green light: safe to start'],['pause','Pause: check with my coordinator']])}</div>`});
+   return h}},
  {n:5,step:3,k:'Frame 05 · Pillar 3A · Hazard identification · about 2.5 min',t:'Campus event hazard audit',q:'“Eagle eye check! Spot the 3 hazards lurking around this event booth before guests arrive. Identify trip hazards, blocked egress, and thermal or liquid risks to ensure everyone’s safety.”\n\nPress Start, then click directly on the picture wherever you spot a hazard. Each hazard you find gets a numbered pin.',
   task:()=>{const found=HZ.filter(h=>st[h.id].done).length,over=found===3;
    let h=`<div class="row"><span class="pill ${T.left<=10&&!over?'r':'y'}" id="tm">⏱ 0:${String(T.left).padStart(2,'0')}</span><span class="pill ${over?'g':''}">Hazards cleared: ${found} / 3</span></div>`;
