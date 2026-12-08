@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Culture of Care Review</title>
+<meta name="claude:search" content="Interactive mockup of a gamified volunteer safety orientation module. A learner moves through ten illustrated frames, answering scenario questions, spotting hazards in a timed scene, ordering de-escalation steps, routing emergencies and dialing a keypad, while a readiness meter tracks points toward an 80 percent certificate. Reviewers can leave comments on any frame, and the owner sees every comment in one list. Green and gold e-learning interface with flat vector illustrations, a checklist sidebar and a slide-out reference handbook.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@500;700&family=Roboto:ital,wght@0,400;0,500;0,700;0,900;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, institutional e-learning; encouraging, never punitive
+   IDEA: a volunteer's orientation clipboard beside an illustrated campus stage
+   PICTURE: flat-vector campus scenes in ink line art, one per storyboard frame
+   COLOUR and TYPE: U of A green #007A33, dark green #275D38, gold #FFB600, accents coral/blue/teal; Roboto + Roboto Slab
+   LAYOUT: dark-green header with readiness meter, checklist left, 16:9 stage right, stacks under 900px */
+:root{color-scheme:light;--g:#007A33;--dg:#275D38;--gold:#FFB600;--yel:#F2CD00;--coral:#E56A54;--blue:#7BA4DB;--teal:#6BBBAE;--lg:#6CC24A;--orange:#F68D2E;--ink:#1B1F1D;--mut:#4B5550;--line:#DADFDB;--bg:#F5F5F5;--soft:#E8F2EC}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Roboto,Calibri,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.top{background:var(--dg);color:#fff;position:sticky;top:0;z-index:20}
+.top-in{max-width:1320px;margin:0 auto;padding:10px max(3vw,16px);display:flex;align-items:center;gap:12px 18px;flex-wrap:wrap}
+.brand{display:flex;gap:12px;align-items:center;flex:1 1 340px}
+.brand small{display:block;font-size:13px;color:#D6E9DC}
+.brand h1{margin:0;font:700 clamp(18px,2.1vw,23px)/1.15 "Roboto Slab",Georgia,serif}
+.hb-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:8px;border:1.5px solid rgba(255,255,255,.55);background:transparent;color:#fff;font-weight:500;cursor:pointer}
+.hb-btn:hover{background:rgba(255,255,255,.12)}
+.meter{display:flex;align-items:center;gap:10px;background:var(--gold);color:var(--ink);border-radius:999px;padding:4px 6px 4px 16px;min-height:44px;font-weight:500;white-space:nowrap}
+.meter b{font-weight:900}
+.meter .mu{font-weight:700}
+.ring{width:36px;height:36px}
+.meter.flash{animation:pop .5s}
+@keyframes pop{40%{transform:scale(1.07)}}
+.shell{max-width:1320px;margin:0 auto;padding:24px max(3vw,16px) 28px;display:grid;grid-template-columns:272px minmax(0,1fr);gap:24px;align-items:start}
+.side{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;position:sticky;top:90px}
+.side h2{font:700 17px/1.2 "Roboto Slab",serif;margin:2px 6px 4px}
+.side p{margin:0 6px 12px;font-size:14px;color:var(--mut)}
+.steps{display:flex;flex-direction:column;gap:4px}
+.step{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:none;border:0;border-radius:8px;padding:9px 8px;cursor:pointer;min-height:44px}
+.step:hover{background:#F0F4F1}
+.step.on{background:var(--soft);box-shadow:inset 0 0 0 2px var(--g)}
+.ic{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;font-weight:700;font-size:13px;background:#fff}
+.step.done .ic{background:var(--g);border-color:var(--g);color:#fff}
+.step.gold .ic{background:var(--gold);border-color:var(--ink)}
+.step .t{display:block;font-weight:700;font-size:14.5px;line-height:1.3}
+.step .s{display:block;font-size:13px;color:var(--mut)}
+.stage{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.st-head{padding:22px 28px 0}
+.kick{font-size:14px;font-weight:700;color:var(--g)}
+.st-head h2{font:700 clamp(26px,3vw,36px)/1.1 "Roboto Slab",Georgia,serif;margin:4px 0 12px;text-wrap:balance}
+.quote{white-space:pre-line;font-size:17px;line-height:1.55;margin:0 0 18px;background:var(--soft);border-radius:8px;padding:14px 18px;color:#173A24}
+.fig{position:relative;width:100%;aspect-ratio:16/9;max-height:520px;border-block:1px solid var(--line);background:#fff}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig.hunt>svg{cursor:crosshair}
+.fig .start{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+.task{padding:22px 28px 26px}
+.task h3{font:700 19px/1.3 "Roboto Slab",serif;margin:0 0 10px}
+.task p{margin:0 0 12px;max-width:72ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:8px;border:0;background:var(--g);color:#fff;font-weight:700;font-size:16px;cursor:pointer}
+.btn:hover{background:var(--dg)}
+.btn.sec{background:#fff;color:var(--dg);box-shadow:inset 0 0 0 2px var(--g)}
+.btn.sec:hover{background:var(--soft)}
+.btn.gold{background:var(--gold);color:var(--ink)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.cta{animation:glow 2.2s infinite}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(0,122,51,.45)}50%{box-shadow:0 0 0 12px rgba(0,122,51,0)}}
+.opts{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.opt{text-align:left;border:2px solid var(--line);background:#fff;border-radius:8px;padding:12px 14px;font-weight:500;font-size:15.5px;line-height:1.35;cursor:pointer;min-height:50px;display:flex;gap:10px;align-items:center}
+.opt:hover:not([disabled]){border-color:var(--g)}
+.opt[disabled]{cursor:default}
+.opt .k{flex:none;width:26px;height:26px;border-radius:50%;background:#EEF1EF;display:grid;place-items:center;font-weight:900;font-size:13px}
+.opt.ok{border-color:var(--g);background:#E3F1E8}
+.opt.ok .k{background:var(--g);color:#fff}
+.opt.no{border-color:var(--coral);background:#FCEBE7}
+.opt.no .k{background:var(--coral);color:#fff}
+.fb{margin-top:12px;border-radius:8px;padding:12px 14px;font-size:15.5px;max-width:80ch}
+.fb.ok{background:#E3F1E8;color:#0F3A1F}
+.fb.no{background:#FCEBE7;color:#6E2416}
+.fb.info{background:#EBF2FB;color:#1C3557}
+.clues{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));margin:0 0 16px}
+.clue{border:2px dashed var(--blue);border-radius:8px;padding:10px 12px;font-size:14.5px;background:#F4F8FD}
+.clue b{display:block;color:#2C5282;font-size:13px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}
+.tag{font-size:13px;font-weight:500;border-radius:999px;padding:3px 10px;background:#E3F1E8;color:#0F3A1F;white-space:nowrap}
+.tag.x{background:#FCEBE7;color:#6E2416}
+.card{border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:12px}
+.card.past{background:#FAFBFA;font-size:15px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:6px 12px;font-weight:700;font-size:14px;background:#EEF1EF;white-space:nowrap;font-variant-numeric:tabular-nums}
+.pill.g{background:var(--g);color:#fff}
+.pill.y{background:var(--gold)}
+.pill.r{background:var(--coral);color:#fff}
+.seq{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));margin:6px 0 14px}
+.slot{min-height:64px;border:2px dashed #AEB8B2;border-radius:8px;padding:8px 10px;background:#FAFBFA;text-align:left;cursor:pointer;font-size:14.5px;font-weight:500;display:flex;gap:8px;align-items:center}
+.slot.f{border-style:solid;border-color:var(--g);background:#fff}
+.slot.ok{background:#E3F1E8}
+.slot.bad{border-color:var(--coral);background:#FCEBE7}
+.slot .n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--dg);color:#fff;display:grid;place-items:center;font-weight:900;font-size:13px}
+.tile.used{opacity:.35}
+.route{display:grid;gap:10px}
+.route .card{margin:0}
+.route .opts{grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}
+.route .opt{justify-content:center;text-align:center;min-height:46px}
+.phone{width:min(100%,290px);background:var(--ink);border-radius:26px;padding:16px;color:#fff;flex:none}
+.disp{background:#0F1412;border-radius:12px;padding:14px;text-align:center;font:500 26px/1.2 Roboto,monospace;letter-spacing:1px;min-height:62px;font-variant-numeric:tabular-nums}
+.disp small{display:block;font-size:12px;letter-spacing:0;color:#A9B8AF;margin-bottom:4px}
+.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.key{min-height:50px;border-radius:12px;border:0;background:#2B332E;color:#fff;font-size:21px;font-weight:500;cursor:pointer}
+.key:hover{background:#3A4540}
+.key.call{background:var(--g);font-size:16px;font-weight:700}
+.kp{display:flex;gap:22px;flex-wrap:wrap;align-items:flex-start}
+.kp>div{flex:1 1 280px}
+.bar{height:10px;border-radius:99px;background:#E6EAE7;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--g);border-radius:99px}
+.prow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.prow:last-child{border:0}
+.prow .nm{font-weight:700;font-size:15px}
+.prow .sc{font-size:14px;color:var(--mut);font-variant-numeric:tabular-nums;white-space:nowrap}
+.prow .bar{grid-column:1/-1}
+.cert{border:3px solid var(--g);border-radius:12px;padding:22px 24px;margin:4px 0 16px;background:#fff;position:relative}
+.cert::after{content:"";position:absolute;inset:6px;border:1px solid var(--gold);border-radius:8px;pointer-events:none}
+.cert .who{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mut);font-weight:500}
+.cert h3{font:700 clamp(22px,2.6vw,30px)/1.15 "Roboto Slab",serif;color:var(--dg);margin:10px 0 8px}
+.cert ul{margin:8px 0 12px;padding-left:20px}
+.cert .nums{font-size:14px;color:var(--mut)}
+.field{display:flex;flex-direction:column;gap:6px;max-width:420px;margin:0 0 14px;font-weight:700;font-size:14.5px}
+.field input{font:16px Roboto,sans-serif;min-height:46px;padding:0 12px;border:2px solid var(--line);border-radius:8px}
+.field input:focus{border-color:var(--g);outline:none}
+.cols{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:22px}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 28px;border-top:1px solid var(--line);background:#FAFBFA;flex-wrap:wrap}
+.dots{display:flex;gap:6px;align-items:center;font-size:14px;color:var(--mut);font-weight:500}
+.dot{width:10px;height:10px;border-radius:99px;background:#C9D1CC;border:0;padding:0;cursor:pointer}
+.dot.on{width:26px;background:var(--g)}
+.dot.dn{background:var(--lg)}
+.foot{max-width:1320px;margin:0 auto 32px;padding:0 max(3vw,16px);font-size:13.5px;color:var(--mut);display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.foot button{background:#fff;border:1px solid var(--line);border-radius:6px;padding:6px 10px;cursor:pointer;min-height:36px}
+.scrim{position:fixed;inset:0;background:rgba(27,31,29,.5);z-index:40;opacity:0;pointer-events:none;transition:opacity .25s}
+.scrim.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(470px,94vw);background:#fff;z-index:50;transform:translateX(102%);transition:transform .3s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;box-shadow:-8px 0 30px rgba(0,0,0,.15)}
+.drawer.open{transform:none}
+.dr-h{background:var(--dg);color:#fff;padding:16px 18px;display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.dr-h h2{margin:0;font:700 20px/1.2 "Roboto Slab",serif}
+.dr-h p{margin:4px 0 0;font-size:13.5px;color:#D6E9DC}
+.x{background:transparent;border:1.5px solid rgba(255,255,255,.6);color:#fff;border-radius:8px;width:44px;height:44px;cursor:pointer;font-size:20px;flex:none}
+.tabs{display:flex;gap:6px;padding:12px 18px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.tabs button{border:1.5px solid var(--line);background:#fff;border-radius:8px;padding:8px 12px;font-weight:700;font-size:14px;cursor:pointer;min-height:40px}
+.tabs button.on{background:var(--g);border-color:var(--g);color:#fff}
+.dr-b{padding:16px 18px 30px;overflow-y:auto;font-size:15px}
+.dr-b h3{font:700 17px/1.3 "Roboto Slab",serif;margin:14px 0 6px}
+.dr-b table{width:100%;border-collapse:collapse;font-size:14.5px}
+.dr-b td,.dr-b th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+.dr-b th{background:var(--soft)}
+.ct{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-bottom:8px}
+.ct b{display:block}
+.ct small{color:var(--mut)}
+.ct button{flex:none;min-height:40px;border-radius:8px;border:0;background:var(--g);color:#fff;font-weight:700;padding:0 12px;cursor:pointer;white-space:nowrap}
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,120px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:8px;z-index:60;transition:transform .3s,opacity .3s;opacity:0;font-size:15px;max-width:92vw}
+.toast.on{transform:translate(-50%,0);opacity:1}
+.pin .rg{animation:pulse 1.6s infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pulse{0%{transform:scale(.9);opacity:.8}100%{transform:scale(1.9);opacity:0}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.fbfab{position:fixed;right:20px;bottom:20px;z-index:30;display:inline-flex;gap:8px;align-items:center;min-height:50px;padding:0 20px;border-radius:999px;border:0;background:var(--dg);color:#fff;font-weight:700;font-size:16px;box-shadow:0 6px 18px rgba(0,0,0,.22);cursor:pointer}
+.fbfab:hover{background:var(--g)}
+.foot{padding-bottom:70px}
+[hidden]{display:none!important}
+.fbq{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 14px;border-radius:999px;border:2px dashed #C98A00;background:#FFF8E6;color:var(--ink);font-weight:700;font-size:14px;cursor:pointer;white-space:nowrap}
+.fbq:hover{background:var(--gold);border-style:solid}
+.fbrow{display:flex;justify-content:flex-end;margin:10px 0 4px}
+.fig .fbq{position:absolute;top:12px;right:12px;z-index:2;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.quote+.fbrow{margin:-8px 0 16px}
+.guide{background:#FFF8E6;border-bottom:1px solid #F2D27A;padding:12px 28px;font-size:15px;display:flex;gap:10px;align-items:flex-start}
+.guide b{display:block}
+.fbwho{margin:0 0 14px;font-size:15px}.fbwho button{border:0;background:none;color:var(--g);font-weight:700;text-decoration:underline;cursor:pointer;min-height:36px}
+.fbtg{font-weight:700;color:var(--dg)}
+.field textarea{font:16px/1.5 Roboto,sans-serif;padding:10px 12px;border:2px solid var(--line);border-radius:8px;resize:vertical;min-height:120px}
+.field textarea:focus{border-color:var(--g);outline:none}
+.fbon{background:var(--soft);border-radius:8px;padding:10px 12px;font-weight:700;font-size:14.5px;margin:0 0 14px}
+.fbc{border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-bottom:8px}
+.fbc .m{font-size:13px;color:var(--mut);display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
+.fbc .w{font-weight:700;color:var(--ink)}
+.fbc p{margin:4px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.fbc button{border:0;background:none;color:#A2321F;font-weight:700;cursor:pointer;min-height:36px;padding:0 4px}
+.fbgrp{font:700 15px/1.3 "Roboto Slab",serif;margin:16px 0 8px}
+.muted{color:var(--mut);font-size:14.5px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (max-width:900px){.shell{grid-template-columns:minmax(0,1fr)}.side{position:static}.steps{flex-direction:row;overflow-x:auto;padding-bottom:4px;scroll-snap-type:x mandatory}.step{flex:0 0 210px;scroll-snap-align:start}.cols{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){.st-head,.task{padding-inline:16px}.nav{padding-inline:16px}.quote{font-size:16px}.meter .mu,.hb-btn span{display:none}.top-in{gap:8px}}
+@media print{body *{visibility:hidden}#cert,#cert *{visibility:visible}#cert{position:absolute;left:0;top:0;width:100%}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <div class="brand">
+      <svg width="40" height="44" viewBox="0 0 40 44" aria-hidden="true"><path d="M4 3H36V20C36 31 20 40 20 40S4 31 4 20Z" fill="#007A33" stroke="#FFB600" stroke-width="2.5"/><path d="M12 15V23C12 27 15.5 30 20 30S28 27 28 23V15" stroke="#fff" stroke-width="2.8" fill="none" stroke-linecap="round"/></svg>
+      <div><small>University of Alberta · Health, Safety and Environment</small><h1>Culture of Care — Volunteer Readiness Mission</h1></div>
+    </div>
+    <button class="hb-btn" data-a="hb" data-v="1" aria-haspopup="dialog"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFB600" stroke-width="2.2" aria-hidden="true"><path d="M12 6.3v13M12 6.3C10.8 5.5 9.2 5 7.5 5S4.2 5.5 3 6.3v13C4.2 18.5 5.8 18 7.5 18s3.3.5 4.5 1.3m0-13C13.2 5.5 14.8 5 16.5 5s3.3.5 4.5 1.3v13c-1.2-.8-2.8-1.3-4.5-1.3s-3.3.5-4.5 1.3"/></svg><span>Field Reference Handbook</span></button>
+    <div class="meter" id="meter" role="status" aria-live="polite">
+      <span>Readiness: <b id="sc">0</b> / 100 pts<span class="mu" id="mu"></span></span>
+      <svg class="ring" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="14" fill="#fff" stroke="rgba(27,31,29,.15)" stroke-width="4"/><circle id="ringc" cx="18" cy="18" r="14" fill="none" stroke="#275D38" stroke-width="4" stroke-dasharray="87.96" stroke-dashoffset="87.96" stroke-linecap="round" transform="rotate(-90 18 18)"/></svg>
+    </div>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="side" aria-label="Orientation checklist">
+    <h2>Orientation checklist</h2>
+    <p id="sidesum">0 of 5 pillars complete · goal 80 pts</p>
+    <nav class="steps" id="steps"></nav>
+  </aside>
+  <main class="stage" id="stage">
+    <div class="guide"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#275D38" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:2px"><path d="M4 5h16v11H9l-5 4z"/></svg><span><b>You’re reviewing this module.</b>Work through each frame as a volunteer would. Wherever you see a yellow “Click to leave feedback” button (on the green text box, the picture and each question), click it to tell us what works or what to change. Use the button at the bottom right for general comments.</span></div>
+    <div class="st-head">
+      <div class="kick" id="kick"></div>
+      <h2 id="ttl"></h2>
+      <p class="quote" id="quote"></p><div class="fbrow"><button class="fbq" data-a="fbopen" data-t="Green text box"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>Click to leave feedback</button></div>
+    </div>
+    <div class="fig" id="fig"></div>
+    <section class="task" id="task" aria-live="polite"></section>
+    <div class="nav">
+      <button class="btn sec" data-a="prev" id="prev">← Back</button>
+      <div class="dots" id="dots"></div>
+      <button class="btn" data-a="next" id="next">Continue →</button>
+    </div>
+  </main>
+</div>
+<div class="foot">
+  <span>Mockup controls for reviewers:</span>
+  <button data-a="demo" data-v="pass">Show a passing run (92 pts)</button>
+  <button data-a="demo" data-v="fail">Show a run under 80 (64 pts)</button>
+  <button data-a="demo" data-v="reset">Reset</button>
+  <span>Prototype only. Illustrations come from the storyboard; the header logo is a placeholder for the official mark from the U of A brand portal.</span>
+</div>
+
+<div class="scrim" id="scrim" data-a="hb" data-v="0"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drt" aria-hidden="true">
+  <div class="dr-h"><div><h2 id="drt">Field Reference Handbook</h2><p>Opt-in reference. Opening it never affects your score.</p></div><button class="x" data-a="hb" data-v="0" aria-label="Close handbook">✕</button></div>
+  <div class="tabs" role="tablist"><button data-a="tab" data-v="gha" class="on">Hazard assessment</button><button data-a="tab" data-v="pol">Rights and policies</button><button data-a="tab" data-v="ct">Contacts</button></div>
+  <div class="dr-b" id="drb"></div>
+</aside>
+<button class="fbfab" data-a="fbopen" aria-haspopup="dialog"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFB600" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>General feedback</button>
+<div class="scrim" id="fbscrim" data-a="fbclose"></div>
+<aside class="drawer" id="fbd" role="dialog" aria-modal="true" aria-labelledby="fbt" aria-hidden="true">
+  <div class="dr-h"><div><h2 id="fbt">Reviewer feedback</h2><p>Comments go straight to the module team. No sign-in needed.</p></div><button class="x" data-a="fbclose" aria-label="Close feedback">✕</button></div>
+  <div class="dr-b">
+    <div id="fbleave">
+      <p class="fbon" id="fbon"></p>
+      <p class="fbwho" id="fbwho" hidden>Commenting as <b id="fbwhon"></b> <button data-a="fbchg">Change name</button></p><label class="field" id="fbnamef">Your name or role (you only enter this once)<input id="fbname" maxlength="80" autocomplete="name"></label>
+      <label class="field">Your comment<textarea id="fbtext" rows="5" maxlength="2000"></textarea></label>
+      <p class="muted" style="margin:-6px 0 12px">Your comment saves automatically as you type. No need to submit.</p><div class="row"><button class="btn" data-a="fbclose">Done</button><button class="btn sec" data-a="fbcopy">Copy comment</button></div>
+      <div id="fbmsg" role="status"></div>
+      <h3>Your saved comments</h3><div id="fbmine"><p class="muted">Nothing saved yet.</p></div>
+    </div>
+  </div>
+</aside>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const INK='#1B1F1D',G='#007A33',DG='#275D38',GOLD='#FFB600',YEL='#F2CD00',CORAL='#E56A54',BLUE='#7BA4DB',TEAL='#6BBBAE',LG='#6CC24A',OR='#F68D2E',PINK='#C86BA8',BOX='#D9A066',BOXD='#B07A43';
+const sw=`stroke="${INK}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"`;
+
+/* ---------- storyboard plates (from the uploaded storyboard PDF) ---------- */
+const IMG={1:['f01','Priya greets Malik, Sam, Ana and a coordinator in the campus atrium around a map'],2:['f02','Malik refuses to push an overloaded cart; Priya explains a safety checklist'],3:['f02','Malik refuses to push an overloaded cart; Priya explains a safety checklist'],4:['f04','Green light at the info desk versus pause at a locked laboratory door'],5:['f05','Event booth with volunteers, an exit door, stacked boxes, power strips and a coffee urn'],6:['f06','De-escalation with a frustrated visitor, and evacuation down the stairs'],7:['f06','De-escalation with a frustrated visitor, and evacuation down the stairs'],8:['f08','A near miss with falling boxes, and a serious incident scene behind barrier tape'],9:['f08','A near miss with falling boxes, and a serious incident scene behind barrier tape'],10:['f10','Four volunteers in green polos with steward badges in front of a campus building']};
+const SC={};for(const n in IMG)SC[n]=()=>`<image href="img/${IMG[n][0]}.jpg" x="0" y="0" width="960" height="540" preserveAspectRatio="xMidYMid meet"/>`+(n==5?'<g id="pins"></g>':'');
+/* ---------- learning content & scoring ---------- */
+const ITEMS={f2:[1,10],f3:[1,10],f4a:[2,4],f4b:[2,4],f4c:[2,4],hz1:[3,10],hz2:[3,10],hz3:[3,10],qc1:[3,2],qc2:[3,2],f6:[3,10],r1:[4,3],r2:[4,3],r3:[4,3],r4:[4,3],f8c:[5,2],f8s:[5,4],f9k:[5,4],f9p:[5,2]};
+const PILLARS={1:{n:'Pillar 1 · Rights and duties',f:2},2:{n:'Pillar 2 · Pre-shift gatekeeper',f:4},3:{n:'Pillar 3 · Hazards and de-escalation',f:5},4:{n:'Pillar 4 · Emergency routing',f:7},5:{n:'Pillar 5 · Incident reporting',f:8}};
+const ANS={f2:'know',f3:'b',f4a:'green',f4b:'pause',f4c:'pause',qc1:'pen',qc2:'check',r1:'911',r2:'uaps',r3:'hiar',r4:'stairs',f8c:'nm',f9p:'keep'};
+const FB={
+ f2:{know:'Right. Under Alberta OHS, the Right to Know means Malik must be told about hazards, like heavy or awkward loads, and how to handle them safely before he starts.',leave:'There is no “Right to Leave” among the Alberta OHS rights. Malik isn’t walking away; he wants information about a hazard first.'},
+ f3:{a:'Pushing an overloaded cart risks a tip-over that could hurt Malik and passers-by. Nobody has to accept imminent danger.',b:'Exactly. Malik has the legal Right to Refuse Dangerous Work and can’t face reprisal for using it. Telling Sam right away gets the load rebalanced, and saying it respectfully reflects the shared Duty to Respect.',c:'Walking away silently leaves the hazard for the next person. Refusing is a right, but say why so it can be fixed.'},
+ f4a:{green:'Green light. You finished general orientation and got a role briefing for a standard welcome shift.',pause:'This one is fine to start: general orientation covers standard welcome-desk duties, and you’ve been briefed.'},
+ f4b:{pause:'Good catch. Labs and field sites need the activity-specific hazard assessment reviewed with your supervisor before you start.',green:'General orientation never clears you for a lab. Review the lab’s hazard assessment with your supervisor first.'},
+ f4c:{pause:'Always pause. Never operate unfamiliar equipment until your coordinator puts training and controls in place.',green:'A pallet jack is unfamiliar equipment you haven’t been trained on. When in doubt, pause and check.'},
+ qc1:{pen:'Right. Short, flat steps with your weight over your front foot (“walk like a penguin”), marked crosswalks or indoor pedways keep you upright.',jog:'Jogging on ice is how falls happen. Slow down and take short, flat steps, or use the pedways.'},
+ qc2:{check:'Correct. Avoid working alone; if you must, follow your unit’s written check-in protocol so someone knows when you start and finish.',quiet:'Even 15 minutes alone counts. Follow the check-in protocol so someone knows where you are.'},
+ r1:{'911':'Life-threatening emergency: call 911 first.'},r2:{uaps:'Campus security concern: UAPS, 780-492-5050.'},r3:{hiar:'Non-urgent distress: notify your supervisor to connect with HIAR, 780-492-4372.'},r4:{stairs:'Fire alarm: take the stairs, never the elevator, to your muster point.'},
+ f8c:{nm:'Correct. Nobody was hurt, but it could have caused harm: that’s a near miss, and near misses must be reported.',nr:'No injury doesn’t mean no report. An event that could have caused harm is a near miss, and it’s mandatory to report.',si:'Nobody was hurt and nothing structural failed, so this isn’t a serious incident. It is still reportable as a near miss.'},
+ f9p:{keep:'Right. Preserve the scene untouched behind barrier tape until the HSE On-Call Officer says otherwise.',tidy:'Tidying feels helpful but destroys evidence of what happened. Keep the scene untouched behind tape.',move:'Moving equipment changes the scene before it’s investigated. Leave it in place behind barrier tape.'}
+};
+const RIGHTS=['Right to Know','Right to Participate','Right to Refuse Dangerous Work','Duty to Respect others'];
+const F4=[
+ {id:'f4a',s:'You finished this orientation, and your coordinator briefed you on greeting guests and handing out campus maps at the info desk.',t:[[1,'General orientation done'],[1,'Role briefing received'],[1,'Standard event duty']]},
+ {id:'f4b',s:'Your shift is helping with open-house demos in a science lab. You haven’t reviewed the lab’s hazard assessment yet.',t:[[1,'General orientation done'],[0,'Lab hazard assessment not reviewed'],[0,'Specialized environment']]},
+ {id:'f4c',s:'Mid-shift, a vendor asks you to drive their electric pallet jack because their driver stepped away.',t:[[1,'General orientation done'],[0,'No equipment training'],[0,'Task changed mid-shift']]}];
+const HZ=[{id:'hz1',n:'Daisy-chained power strips',r:[[60,320,370,125]],p:[148,414],m:'Never plug power bars into each other. Use one approved bar and tape cords flat.'},
+ {id:'hz2',n:'Boxes blocking the EXIT door',r:[[350,185,148,215]],p:[445,282],m:'Exits and aisles stay clear at all times.'},
+ {id:'hz3',n:'Steaming coffee urn at the table edge',r:[[735,195,120,170]],p:[793,282],m:'Move hot urns away from table edges, and clean any spill right away.'}];
+const D6={tiles:[['d3','Disengage and summon your coordinator or UAPS (780-492-5050)'],['x1','Step around the counter to calm them face to face'],['d1','Maintain a safe distance'],['d4','Debrief safely afterwards'],['x2','Explain the rules louder until they listen'],['d2','Listen actively, without arguing']],order:['d1','d2','d3','d4']};
+const D8={tiles:[['c','Submit the HSE online report'],['a','Render first aid if needed'],['b','Notify your coordinator immediately']],order:['a','b','c']};
+const ROUTE=[{id:'r1',s:'A guest collapses near your table and isn’t responding.'},{id:'r2',s:'A visitor keeps following a volunteer outside and making threats.'},{id:'r3',s:'A student at your desk is tearful and overwhelmed. No one is in physical danger.'},{id:'r4',s:'The fire alarm sounds while you’re working on the third floor.'}];
+const CH=[['911','911'],['uaps','UAPS'],['hiar','HIAR'],['stairs','Stairs → muster point']];
+
+let st={},seqs={},cur=1,pad='',hbTab='gha',T={left:45,h:null,run:0};
+const reset=id=>{st[id]={done:0,pts:0,tries:0,wrong:[],fb:null};if(id==='f6')seqs.f6=[];if(id==='f8s')seqs.f8s=[]};
+Object.keys(ITEMS).forEach(reset);
+const total=()=>Object.values(st).reduce((a,s)=>a+s.pts,0);
+const pMax=p=>Object.keys(ITEMS).filter(k=>ITEMS[k][0]==p).reduce((a,k)=>a+ITEMS[k][1],0);
+const pPts=p=>Object.keys(ITEMS).filter(k=>ITEMS[k][0]==p).reduce((a,k)=>a+st[k].pts,0);
+const pDone=p=>Object.keys(ITEMS).filter(k=>ITEMS[k][0]==p).every(k=>st[k].done);
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function award(id,ok,msg){
+  const s=st[id];if(s.done)return;
+  if(ok){s.done=1;s.pts=s.tries?0:ITEMS[id][1];
+    s.fb={ok:1,m:msg+(s.pts?` <b>+${s.pts} pts</b>`:' <b>Solved on a retry.</b> Points count on the first try; you can replay this pillar from the sign-off screen.')};
+    if(s.pts){const m=$('#meter');m.classList.remove('flash');void m.offsetWidth;m.classList.add('flash')}}
+  else{s.tries++;s.fb={ok:0,m:msg+' Try again: there’s no restart, and the handbook is always open to you.'}}
+  meters();renderSide();
+}
+const fbx=id=>st[id].fb?`<div class="fb ${st[id].fb.ok?'ok':'no'}">${st[id].fb.m}</div>`:'';
+function fbBtn(t,bare){const b=`<button class="fbq" data-a="fbopen" data-t="${esc(t)}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>Click to leave feedback</button>`;return bare?b:`<div class="fbrow">${b}</div>`}
+const QL={f2:'Question: Right to Know or Right to Leave',f3:'Question: overloaded cart',f4a:'Scenario 1: info desk',f4b:'Scenario 2: science lab',f4c:'Scenario 3: pallet jack',qc1:'Question: winter walking',qc2:'Question: closing alone',r1:'Routing: guest collapses',r2:'Routing: visitor making threats',r3:'Routing: student in distress',r4:'Routing: fire alarm',f8c:'Question: near-miss classification',f9p:'Question: preserving the scene',f6:'Question: de-escalation steps',f8s:'Question: reporting workflow order'};
+function choices(id,opts){const s=st[id];return `<div class="opts">${opts.map((o,i)=>{let c='opt';if(s.wrong.includes(o[0]))c+=' no';if(s.done&&ANS[id]===o[0])c+=' ok';return `<button class="${c}" data-a="pick" data-id="${id}" data-v="${o[0]}" ${s.done?'disabled':''}><span class="k">${'ABCD'[i]}</span><span>${o[1]}</span></button>`}).join('')}</div>${fbx(id)}${fbBtn(QL[id]||'Question')}`}
+function sequencer(id,D){const pl=seqs[id],s=st[id],n=D.order.length,chk=s.chk||[];
+  return `<p><b>Tap the steps in order.</b> Tap a filled slot to take it back out.</p><div class="seq">${D.order.map((_,i)=>{const t=pl[i]?D.tiles.find(x=>x[0]===pl[i]):null;const c=t?('slot f'+(chk[i]===1?' ok':chk[i]===0?' bad':'')):'slot';return `<button class="${c}" data-a="slot" data-id="${id}" data-i="${i}" ${s.done?'disabled':''}><span class="n">${i+1}</span>${t?t[1]:'<span style="color:#6B7570">Empty step</span>'}</button>`}).join('')}</div>`
+  +(s.done?'':`<div class="opts">${D.tiles.map(t=>`<button class="opt tile ${pl.includes(t[0])?'used':''}" data-a="tile" data-id="${id}" data-v="${t[0]}" ${pl.includes(t[0])?'disabled':''}><span>${t[1]}</span></button>`).join('')}</div><div class="row" style="margin-top:14px"><button class="btn" data-a="chk" data-id="${id}" ${pl.filter(Boolean).length<n?'disabled':''}>Check my order</button></div>`)+fbx(id)+fbBtn(QL[id]||'Question')}
+
+/* ---------- frames ---------- */
+const FR=[
+ {n:1,step:0,k:'Frame 01 · Onboarding · about 1.5 min',t:'Welcome to the Culture of Care Readiness Mission',q:'At the University of Alberta, our Culture of Care means looking out for one another and ensuring everyone on campus feels safe, respected, and supported. Whether you are welcoming guests at an information booth, setting up an event, or helping behind the scenes, your well-being matters just as much as the work you do.\n\nThis 10–15 minute interactive orientation walks through five essential safety pillars before you begin your role. Click through each item on the checklist to review your rights, key campus hazards, and what to do in an emergency.',
+  task:()=>`<div class="cols"><div><h3>How the mission works</h3><p>Priya, Sam, Malik and Ana will walk you through five pillars of volunteer safety, from your legal rights to reporting serious incidents. Early pillars give you clue cards; by the final boss challenge, you’re on your own.</p><p>Every first-try answer adds to your Safety Readiness score. Reach <b>80 of 100 points</b> to earn your Culture of Care Steward credential. Missed something? You’ll get links to replay just that pillar, never a full restart.</p><div class="row"><button class="btn cta" data-a="go" data-v="2">Begin Readiness Mission</button><button class="btn sec" data-a="hb" data-v="1">Preview the handbook</button></div>${fbBtn('How the mission works')}</div><div class="card" style="background:#FFF8E6;border-color:#F2D27A"><h3>No penalty for looking things up</h3><p style="margin:0">The Field Reference Handbook, top right, holds the hazard assessment, your Alberta OHS rights and every campus emergency number. Open it any time; it never costs points.</p>${fbBtn('Handbook tip box')}</div></div>`},
+ {n:2,step:1,k:'Frame 02 · Pillar 1A · OHS legal framework · about 1 min',t:'Right to Know and Right to Participate',q:'“Under Alberta OHS legislation, volunteers have the legal Right to Know about existing and potential hazards before beginning work, and the Right to Participate in campus health and safety discussions.”',
+  task:()=>`<h3>Malik has been asked to move a stack of heavy supply boxes, but nobody has shown him how to lift them safely. Which right lets him ask for lifting instructions first?</h3><div class="clues"><div class="clue"><b>Clue 1</b>He hasn’t been told about the hazard.</div><div class="clue"><b>Clue 2</b>He wants information, not to quit.</div><div class="clue"><b>Clue 3</b>The right he needs is about being informed.</div></div>${choices('f2',[['know','Right to Know'],['leave','Right to Leave']])}${st.f2.done?`<p style="margin-top:14px;font-size:15px;color:var(--mut)">Your four OHS protections: ${RIGHTS.join(' · ')}.</p>`:''}`},
+ {n:3,step:1,k:'Frame 03 · Pillar 1B · Statutory rights and harassment · about 1 min',t:'Right to Refuse and Duty to Respect',q:'“You have the legal Right to Refuse Dangerous Work without fear of reprisal. A Culture of Care also imposes a shared legal duty: respecting every peer and visitor by preventing workplace violence and harassment.”',
+  task:()=>`<h3>Sam asks Malik to push the overloaded cart down the ramp, fast, before guests arrive. What should Malik do?</h3><div class="clues"><div class="clue"><b>Clue</b>The boxes are stacked above his head on a hand truck, and they’re already shifting.</div></div>${choices('f3',[['a','Push the overloaded cart anyway'],['b','Politely refuse and ask Sam to rebalance the load'],['c','Walk away without saying anything']])}`},
+ {n:4,step:2,k:'Frame 04 · Pillar 2 · Hazard assessment and scope · about 1.5 min',t:'Pre-shift gatekeeper: green light or pause?',q:'“Before starting any shift: do you have the specific training and assessment required? General orientation clears you for general event duties, never for unauthorized lab access, heavy machinery, or un-assessed high-risk tasks. When in doubt, pause and check.”',
+  task:()=>{const i=F4.findIndex(c=>!st[c.id].done);let h=`<div class="row"><span class="pill ${i<0?'g':''}">Scenario ${i<0?3:i+1} of 3</span></div>`;
+   F4.forEach((c,j)=>{if(st[c.id].done)h+=`<div class="card past"><b>${st[c.id].pts?'✓':'↺'} ${ANS[c.id]==='green'?'Green light':'Pause'}</b> · ${c.s}</div>`;else if(j===i)h+=`<div class="card"><p style="font-weight:500">${c.s}</p><div class="tags">${c.t.map(t=>`<span class="tag ${t[0]?'':'x'}">${t[0]?'✓':'✕'} ${t[1]}</span>`).join('')}</div>${choices(c.id,[['green','Green light: safe to start'],['pause','Pause: check with my coordinator']])}</div>`});
+   if(i>0&&st[F4[i-1].id].fb)h=h.replace('<div class="card"><p','<div class="fb ok" style="margin:0 0 12px">'+st[F4[i-1].id].fb.m+'</div><div class="card"><p');
+   if(i<0)h+=fbx('f4c');return h}},
+ {n:5,step:3,k:'Frame 05 · Pillar 3A · Hazard identification · about 2.5 min',t:'Campus event hazard audit',q:'“Eagle eye check! Spot the 3 hazards lurking around this event booth before guests arrive. Identify trip hazards, blocked egress, and thermal or liquid risks to ensure everyone’s safety.”',
+  task:()=>{const found=HZ.filter(h=>st[h.id].done).length,over=found===3;
+   let h=`<div class="row"><span class="pill ${T.left<=10&&!over?'r':'y'}" id="tm">⏱ 0:${String(T.left).padStart(2,'0')}</span><span class="pill ${over?'g':''}">Hazards cleared: ${found} / 3</span></div>`;
+   const last=HZ.slice().reverse().find(x=>st[x.id].fb);
+   h+=fbBtn('Question: hazard hunt (timer and hotspots)');h+=`<div class="fb info" id="diag">${T.run?'Click anything in the scene that looks unsafe.':over?'Audit complete.':'Press start, then click the hazards in the scene. No hints this time.'}</div>`;
+   h+=HZ.filter(x=>st[x.id].done).map((x,i)=>`<div class="fb ${st[x.id].pts?'ok':'no'}">${st[x.id].fb.m}</div>`).join('');
+   if(over)h+=`<h3 style="margin-top:20px">Two quick field checks</h3><div class="card"><p style="font-weight:500">Your shift ends after freezing rain, and you’re crossing to the LRT. How do you walk?</p>${choices('qc1',[['pen','Short, flat steps, weight over my front foot, or use the pedway'],['jog','Jog across quickly to spend less time on the ice']])}</div><div class="card"><p style="font-weight:500">You’re closing the booth alone at 9 p.m. What do you do?</p>${choices('qc2',[['check','Follow the check-in protocol: tell my coordinator when I start and finish'],['quiet','Lock up quietly; it only takes 15 minutes']])}</div>`;
+   return h}},
+ {n:6,step:3,k:'Frame 06 · Pillar 3B · Psychological safety · about 2 min',t:'Culture of Care and de-escalation',q:'“Care is emotional as well as physical. Never compromise your safety in conflict. Maintain distance, use a calm tone, and notify UAPS (780-492-5050) if someone becomes threatening or abusive.”',
+  task:()=>`<h3>A visitor is shouting at Priya about convocation seating and leaning over the counter. Build the four-step de-escalation plan.</h3>${sequencer('f6',D6)}`},
+ {n:7,step:4,k:'Frame 07 · Pillar 4 · Crisis dispatch · about 2 min',t:'Emergency and distress routing',q:'“In an emergency, seconds count. Route crises accurately: life-threatening emergencies to 911; campus security to UAPS (780-492-5050); and non-urgent distress to HIAR (780-492-4372). Never take elevators during an alarm.”',
+  task:()=>`<h3>Route each situation to the right channel. No hints from here on.</h3><div class="route">${ROUTE.map(r=>`<div class="card"><p style="font-weight:500">${r.s}</p>${choices(r.id,CH)}</div>`).join('')}</div>`},
+ {n:8,step:5,k:'Frame 08 · Pillar 5A · Boss challenge · about 1.25 min',t:'Near miss or reportable incident?',q:'“Near misses are free lessons. Reporting a near miss prevents tomorrow’s serious injury. Report every incident immediately to your coordinator and log it through the U of A HSE online reporting system.”',
+  task:()=>`<h3>A storage box slides off the top shelf and lands a step away from Malik. Nobody is hurt. How do you classify it?</h3>${choices('f8c',[['nm','Near miss: mandatory report'],['nr','No report needed: nobody was hurt'],['si','Serious incident: call 780-492-5555']])}${st.f8c.done?`<h3 style="margin-top:22px">Now put the reporting workflow in order.</h3>${sequencer('f8s',D8)}`:''}`},
+ {n:9,step:5,k:'Frame 09 · Pillar 5B · Emergency hotlines · about 1.25 min',t:'Serious incident: immediate notification',q:'“Critical alert: serious incidents, hospitalizations, or structural hazards require immediate escalation. Call Control Centre dispatch at 780-492-5555 immediately for an HSE On-Call Officer callback, and preserve the scene untouched.”',
+  task:()=>{const d=pad.padEnd(10,'·');const show=`${d.slice(0,3)}-${d.slice(3,6)}-${d.slice(6)}`;
+   return `<div class="kp"><div><h3>A wall-mounted unit has crashed down and a volunteer is being taken to hospital. First aid is under way. Dial the line that gets an HSE On-Call Officer to call you back.</h3><p>Type on the keypad or your keyboard, then press Call.</p>${fbBtn('Question: keypad dialling')}${fbx('f9k')}${st.f9k.done?`<h3 style="margin-top:20px">While you wait for the callback, what happens to the scene?</h3>${choices('f9p',[['keep','Keep it untouched behind barrier tape'],['tidy','Tidy up the debris so no one else trips'],['move','Move the fallen unit out of the walkway']])}`:''}</div>
+   <div class="phone" aria-label="Phone keypad"><div class="disp"><small>${st.f9k.done?'Connected · Control Centre':'Dial'}</small><span id="padd">${show}</span></div><div class="keys">${['1','2','3','4','5','6','7','8','9','⌫','0','Call'].map(k=>`<button class="key ${k==='Call'?'call':''}" data-a="key" data-v="${k}" ${st.f9k.done?'disabled':''} aria-label="${k==='⌫'?'Delete':k}">${k}</button>`).join('')}</div></div></div>`}},
+ {n:10,step:6,k:'Frame 10 · Mastery debrief · about 1 min',t:'Closing summary and steward sign-off',q:'',task:()=>certTask()}
+];
+function certTask(){const sc=total(),pass=sc>=80;
+ const rows=Object.keys(PILLARS).map(p=>{const m=pMax(p),v=pPts(p),miss=m-v,un=!pDone(p);
+  return `<div class="prow"><span class="nm">${PILLARS[p].n}</span><span class="sc">${v} / ${m} pts ${miss?`<button class="btn sec" style="min-height:38px;padding:0 12px;margin-left:8px" data-a="replay" data-v="${p}">${un&&!v?'Start':'Replay'} pillar ${p}</button>`:'✓'}</span><span class="bar"><i style="width:${v/m*100}%"></i></span></div>`}).join('');
+ const today=new Date().toLocaleDateString('en-CA',{year:'numeric',month:'long',day:'numeric'});
+ if(!pass)return `<div class="cols"><div><h3>You’re at ${sc} / 100. The Steward credential unlocks at 80.</h3><p>Nothing is lost. Replay only the pillars below where you missed points; everything you’ve already earned stays.</p>${rows}</div><div class="card" style="background:#FFF8E6;border-color:#F2D27A"><h3>Tip</h3><p style="margin:0">The handbook is open to you during replays, and using it never lowers your score. Points come from first-try answers, so take your time.</p></div></div>${fbBtn('Replay screen (score under 80)')}`;
+ return `<div class="cols"><div><div id="cert" class="cert"><div class="who"><svg width="26" height="28" viewBox="0 0 40 44" aria-hidden="true"><path d="M4 3H36V20C36 31 20 40 20 40S4 31 4 20Z" fill="#007A33" stroke="#FFB600" stroke-width="2.5"/></svg>University of Alberta · Health, Safety and Environment</div><h3>Mission complete: Culture of Care Steward</h3><p>This records that <b id="cn">${esc(nm||'Volunteer name')}</b> completed the Culture of Care Volunteer Readiness Mission on ${today} with a Safety Readiness score of <b>${sc} / 100</b>.</p><ul><li>Exercise your rights</li><li>Respect your peers</li><li>Pause when uncertain</li><li>Report every near miss</li><li>Watch out for your community every shift</li></ul><div class="nums">911 · UAPS 780-492-5050 · HIAR 780-492-4372 · Control Centre 780-492-5555</div></div>
+ <label class="field">Your name for the record<input id="nm" value="${esc(nm)}" autocomplete="name"></label><div class="row"><button class="btn" data-a="print">Print / Save Certificate</button><button class="btn sec" data-a="go" data-v="2">Review Pillars</button></div><div id="pmsg"></div></div><div><h3>Your pillar breakdown</h3>${rows}${fbBtn('Certificate and pillar breakdown')}</div></div>`}
+let nm='';
+
+/* ---------- render ---------- */
+const STEPS=[['Mission briefing','Onboarding',1,0],['Rights and duties','Pillar 1 · Alberta OHS',2,1],['Pre-shift gatekeeper','Pillar 2 · Role scope',4,2],['Hazard assessment and controls','Pillar 3A–3B',5,3],['Emergency and distress routing','Pillar 4',7,4],['Incident reporting','Pillar 5A–5B · Boss challenge',8,5],['Steward sign-off','80% mastery gate',10,6]];
+function renderSide(){const F=FR[cur-1];let done=0;
+ $('#steps').innerHTML=STEPS.map(([t,s,f,n])=>{let c='step',ic=n;
+  if(n>=1&&n<=5){if(pDone(n)){c+=' done';ic='✓';done++}s+=` · ${pPts(n)}/${pMax(n)} pts`}
+  if(n===0&&cur>1){c+=' done';ic='✓'}
+  if(n===6){if(total()>=80){c+=' gold';ic='★'}else ic='🔒'}
+  if(F.step===n)c+=' on';
+  return `<button class="${c}" data-a="go" data-v="${f}" ${F.step===n?'aria-current="step"':''}><span class="ic">${ic}</span><span><span class="t">${t}</span><span class="s">${s}</span></span></button>`}).join('');
+ $('#sidesum').textContent=`${done} of 5 pillars complete · goal 80 pts`;}
+function meters(){const s=total();$('#sc').textContent=s;$('#ringc').setAttribute('stroke-dashoffset',87.96*(1-s/100));$('#mu').textContent=s>=80?' — Mastery Unlocked':''}
+function renderTask(){$('#task').innerHTML=FR[cur-1].task();if(cur===5)pins();const n=$('#nm');if(n)n.addEventListener('input',e=>{nm=e.target.value;$('#cn').textContent=nm||'Volunteer name'})}
+function render(){const F=FR[cur-1];stopT();
+ $('#kick').textContent=F.k;
+ const pass=total()>=80;
+ $('#ttl').textContent=cur===10?(pass?'Mission complete: Culture of Care Steward':'Almost there: target your replays'):F.t;
+ $('#quote').textContent=cur===10?(pass?'“Mission Complete! You are now an official U of A Culture of Care Steward. Exercise your rights, respect your peers, pause when uncertain, report every near miss, and watch out for your community every shift.”':'“Every expert started somewhere. Replay the pillars where you missed points, and the certificate unlocks at 80.”'):F.q;
+ $('#fig').innerHTML=fbBtn('Picture',1)+`<svg viewBox="0 0 960 540" role="img" aria-label="${esc(IMG[cur][1])}">${SC[cur]()}</svg>`+(cur===5&&!huntOver()?`<button class="btn gold start" data-a="hunt">${T.left<45?'Resume':'Start'} the 45-second audit</button>`:'');
+ $('#fig').classList.toggle('hunt',false);
+ renderTask();renderSide();meters();
+ $('#prev').disabled=cur===1;$('#next').style.visibility=cur===10?'hidden':'visible';
+ $('#next').textContent=cur===9?'See my results →':'Continue →';
+ $('#dots').innerHTML=`<span>Frame ${String(cur).padStart(2,'0')} of 10</span>`+FR.map(f=>`<button class="dot ${f.n===cur?'on':''}" data-a="go" data-v="${f.n}" aria-label="Go to frame ${f.n}"></button>`).join('');
+}
+function go(n){cur=Math.max(1,Math.min(10,n));render();fbOn();$('#stage').scrollIntoView({block:'start',behavior:'smooth'})}
+
+/* ---------- hazard hunt ---------- */
+const huntOver=()=>HZ.every(h=>st[h.id].done);
+function pins(){const g=document.getElementById('pins');if(!g)return;g.innerHTML=HZ.map((h,i)=>st[h.id].done?`<g class="pin"><circle class="rg" cx="${h.p[0]}" cy="${h.p[1]}" r="20" fill="none" stroke="${st[h.id].pts?G:CORAL}" stroke-width="4"/><circle cx="${h.p[0]}" cy="${h.p[1]}" r="20" fill="${st[h.id].pts?G:CORAL}" ${sw}/><text x="${h.p[0]}" y="${h.p[1]+7}" text-anchor="middle" font-family="Roboto,sans-serif" font-weight="900" font-size="20" fill="#fff">${i+1}</text></g>`:'').join('')}
+function startT(){const b=$('#fig .start');if(b)b.remove();T.run=1;$('#fig').classList.add('hunt');renderTask();
+ T.h=setInterval(()=>{T.left--;const tm=$('#tm');if(tm){tm.textContent='⏱ 0:'+String(T.left).padStart(2,'0');if(T.left<=10)tm.className='pill r'}
+  if(T.left<=0){stopT();HZ.forEach(h=>{const s=st[h.id];if(!s.done){s.done=1;s.pts=0;s.fb={ok:0,m:`Missed: <b>${h.n}</b>. ${h.m}`}}});$('#fig').classList.remove('hunt');renderTask();renderSide();toast('Time’s up. The hazards you missed are marked in coral.')}},1000)}
+function stopT(){clearInterval(T.h);T.h=null;T.run=0}
+function hit(e){if(!T.run)return;const svg=$('#fig svg'),pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const p=pt.matrixTransform(svg.getScreenCTM().inverse());
+ const h=HZ.find(h=>!st[h.id].done&&h.r.some(([x,y,w,hh])=>p.x>=x&&p.x<=x+w&&p.y>=y&&p.y<=y+hh));
+ if(h){const n=HZ.filter(x=>st[x.id].done).length+1;st[h.id].done=1;st[h.id].pts=10;st[h.id].fb={ok:1,m:`Hazard ${n} of 3 spotted: <b>${h.n}</b> (+10 pts). ${h.m}`};meters();renderSide();const m=$('#meter');m.classList.remove('flash');void m.offsetWidth;m.classList.add('flash');
+  if(huntOver()){stopT();$('#fig').classList.remove('hunt')}renderTask();const d=$('#diag');if(d&&!huntOver())d.textContent='Keep scanning.'}
+ else{const d=$('#diag');if(d)d.textContent='Nothing hazardous there. Keep scanning.'}}
+
+/* ---------- handbook ---------- */
+const HB={gha:`<h3>Volunteer General Hazard Assessment</h3><p>Common campus volunteer hazards and the controls required. Ask your coordinator about anything site-specific.</p><table><tr><th>Hazard area</th><th>Required controls</th></tr><tr><td>Physical and event tasks</td><td>Proper lifting, team lifts, dollies; closed-toe slip-resistant shoes; heavy items at waist height; approved step stools, never chairs; clear aisles and exits; never daisy-chain power bars.</td></tr><tr><td>Campus travel and weather</td><td>Use crosswalks, watch for vehicles and LRT, dress for the weather, use pedways or Safewalk after hours, “walk like a penguin” on ice.</td></tr><tr><td>Desk work and food</td><td>Microbreaks and the 20/20/20 rule; gloves and tongs for food; hot urns away from table edges; clean spills immediately.</td></tr><tr><td>Working alone</td><td>Avoid it. If unavoidable, follow your unit’s written check-in protocol.</td></tr></table>`,
+ pol:`<h3>Alberta OHS rights and legal duty</h3><ul><li><b>Right to Know</b> about hazards and safety controls.</li><li><b>Right to Participate</b> in health and safety discussions.</li><li><b>Right to Refuse Dangerous Work</b> without reprisal; report it right away.</li><li><b>Duty to Respect</b> others: no violence or harassment.</li></ul><h3>University policies</h3><p>Everyone has the right to a respectful environment under the Discrimination and Harassment Policy, the Sexual and Gender-Based Violence Policy, and the Workplace Violence and Harassment Prevention Plan.</p><h3>Scope of practice</h3><p>General orientation covers general event duties only. Labs, field work, machinery and unfamiliar equipment need specific training and a reviewed hazard assessment. When in doubt, pause and check.</p>`,
+ ct:`<h3>Campus emergency and reporting directory</h3>${[['911','Life-threatening emergencies','Police, fire, ambulance'],['780-492-5050','UAPS (Protective Services)','Campus security, threats, Safewalk'],['780-492-4372','HIAR (Helping Individuals at Risk)','Non-urgent distress, via your supervisor'],['780-492-5555','Control Centre: HSE On-Call','Serious incidents: hospitalization, fire, flood, structural']].map(c=>`<div class="ct"><span><b>${c[1]}</b><small>${c[2]}</small></span><button data-a="copy" data-v="${c[0]}">${c[0]}</button></div>`).join('')}<p>Report every incident and near miss to your coordinator, then log it in the HSE online reporting system.</p>`};
+let lastFocus=null;
+function hb(open){$('#drawer').classList.toggle('open',open);$('#scrim').classList.toggle('open',open);$('#drawer').setAttribute('aria-hidden',!open);
+ if(open){lastFocus=document.activeElement;$('#drb').innerHTML=HB[hbTab];$('#drawer .x').focus()}else if(lastFocus)lastFocus.focus()}
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),3200)}
+
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-a]');
+ if(!b){if(e.target.closest('#fig svg'))hit(e);return}
+ const a=b.dataset.a,v=b.dataset.v,id=b.dataset.id;
+ if(a==='go')go(+v);
+ else if(a==='next')go(cur+1);else if(a==='prev')go(cur-1);
+ else if(a==='hb')hb(v==='1');
+ else if(a==='tab'){hbTab=v;document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x.dataset.v===v));$('#drb').innerHTML=HB[v]}
+ else if(a==='copy'){if(navigator.clipboard)navigator.clipboard.writeText(v).then(()=>toast('Copied '+v),()=>toast(v));else toast(v)}
+ else if(a==='pick'){const ok=ANS[id]===v;if(!ok&&!st[id].wrong.includes(v))st[id].wrong.push(v);const msg=(FB[id]&&FB[id][v])||(ok?'Correct.':'Not quite: think about who handles this situation.');award(id,ok,msg);renderTask()}
+ else if(a==='tile'){const pl=seqs[id],i=pl.findIndex((x,j)=>!x&&j<(id==='f6'?4:3));const k=i<0?pl.length:i;if(k<(id==='f6'?4:3)){pl[k]=v;st[id].chk=null;renderTask()}}
+ else if(a==='slot'){seqs[id][+b.dataset.i]=undefined;st[id].chk=null;renderTask()}
+ else if(a==='chk'){const D=id==='f6'?D6:D8,pl=seqs[id],ok=D.order.every((x,i)=>pl[i]===x);st[id].chk=D.order.map((x,i)=>pl[i]===x?1:0);
+  award(id,ok,ok?(id==='f6'?'That’s the plan: distance, listen, disengage and call for help, then debrief. You never have to absorb abuse.':'Right order: care for the person, tell your coordinator, then file the HSE report.'):'Not yet. Steps in coral are in the wrong place or don’t belong.');renderTask()}
+ else if(a==='key')key(v);
+ else if(a==='hunt')startT();
+ else if(a==='replay'){const p=+v;Object.keys(ITEMS).filter(k=>ITEMS[k][0]==p).forEach(reset);if(p===3)T.left=45;if(p===5)pad='';meters();go(PILLARS[p].f);toast(`Pillar ${p} reset. Your other points are kept.`)}
+ else if(a==='print'){try{window.print()}catch(_){}$('#pmsg').innerHTML='<div class="fb info">In the live module this saves a PDF to your volunteer record. In this preview, use your browser’s print command (Ctrl or Cmd + P) if nothing opened.</div>'}
+ else if(a==='demo')demo(v);
+ else if(a.startsWith('fb'))fbAct(a,b);
+});
+function key(v){if(st.f9k.done)return;if(v==='⌫')pad=pad.slice(0,-1);else if(v==='Call'){
+  if(!pad)return;const ok=pad==='7804925555';const m={'7804925050':'That’s UAPS, for campus security. Serious incidents go to the Control Centre for an HSE On-Call Officer.','911':'If anyone’s life is at risk, 911 comes first. The HSE notification still goes to the Control Centre line.','7804924372':'That’s HIAR, for people in distress. Serious incidents go to the Control Centre.'}[pad];
+  award('f9k',ok,ok?'Connected to the University Communications Control Centre. An HSE On-Call Officer will call you back.':(m||'That number didn’t connect to the Control Centre.'));if(!ok)pad=''}
+ else if(pad.length<10)pad+=v;renderTask()}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#drawer').classList.contains('open'))hb(false);
+ if(cur===9&&!e.target.closest('input,textarea')&&!$('#drawer').classList.contains('open')){if(/^\d$/.test(e.key))key(e.key);else if(e.key==='Backspace')key('⌫');else if(e.key==='Enter'&&!e.target.closest('button'))key('Call')}});
+function demo(v){Object.keys(ITEMS).forEach(reset);T.left=45;pad='';
+ if(v!=='reset'){const miss=v==='pass'?['f4b','f9k']:['hz2','hz3','f6','f8s','qc1'];Object.keys(ITEMS).forEach(k=>{const s=st[k];s.done=1;s.pts=miss.includes(k)?0:ITEMS[k][1];s.fb={ok:1,m:'Completed in the sample run.'}});seqs.f6=D6.order.slice();seqs.f8s=D8.order.slice();nm=v==='pass'?'Jordan Lee':''}
+ else nm='';go(v==='reset'?1:10)}
+render();
+
+/* ---------- reviewer feedback (sent to the team's Google Sheet) ---------- */
+/* Paste the Google Apps Script web-app URL between the quotes below. */
+const SHEET_URL='';
+let fbT='General comment',mine=[],fbDraft=null,fbTimer=null,fbChain=Promise.resolve();
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(_){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(_){}}};
+let reviewer=LS.get('coc-reviewer',null);if(!reviewer){reviewer='r-'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);LS.set('coc-reviewer',reviewer)}
+mine=LS.get('coc-mine',[]);if(!Array.isArray(mine))mine=[];
+$('#fbname').value=LS.get('coc-name','')||'';
+const fbFrame=n=>`Frame ${String(n).padStart(2,'0')} · ${FR[n-1].t}`;
+const fbWhen=t=>{const d=new Date(t);return isNaN(d)?'':d.toLocaleString('en-CA',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})};
+function fbOn(){$('#fbon').textContent=`Commenting on ${fbFrame(cur)} · ${fbT}`}
+function fbMsg(m,k){$('#fbmsg').innerHTML=m?`<div class="fb ${k||'info'}">${esc(m)}</div>`:''}
+function fbCard(it){return `<div class="fbc"><div class="m"><span>${esc(fbFrame(Math.min(10,Math.max(1,+it.frame||1))))} · ${esc(fbWhen(it.at))}</span><button data-a="fbdel" data-v="${esc(it.id)}">Delete</button></div>${it.target?`<div class="fbtg">${esc(it.target)}</div>`:''}<p>${esc(it.text)}</p></div>`}
+function fbRender(){const m=mine.slice().reverse();$('#fbmine').innerHTML=m.length?m.map(fbCard).join(''):'<p class="muted">Nothing saved yet.</p>'}
+async function fbSend(body){if(!SHEET_URL)throw new Error('nourl');
+ await fetch(SHEET_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)})}
+function fbQueue(){clearTimeout(fbTimer);fbMsg('Saving as you type…');fbTimer=setTimeout(fbFlush,900)}
+function fbFlush(){clearTimeout(fbTimer);
+ const txt=$('#fbtext').value.trim(),name=$('#fbname').value.trim().slice(0,80);LS.set('coc-name',name);
+ if(!txt&&!fbDraft)return fbChain;
+ if(!fbDraft)fbDraft={id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),frame:cur,target:fbT,at:new Date().toISOString()};
+ const item=Object.assign({},fbDraft,{text:txt.slice(0,2000)});
+ const i=mine.findIndex(x=>x.id===item.id);if(!item.text)mine=mine.filter(x=>x.id!==item.id);else if(i<0)mine.push(item);else mine[i]=item;LS.set('coc-mine',mine);fbRender();
+ fbChain=fbChain.then(async()=>{try{await fbSend(item.text?{action:'upsert',id:item.id,reviewer,name,frame:item.frame,frameTitle:FR[item.frame-1].t,target:item.target,text:item.text}:{action:'delete',id:item.id});fbMsg(item.text?'Saved automatically ✓':'','ok')}
+  catch(e){fbMsg(e&&e.message==='nourl'?'Comment saving isn’t connected yet. Your comment is kept in this browser; use Copy comment to send it to the module team.':'Couldn’t reach the feedback sheet. Check your connection; your comment is kept in this browser and will resend as you keep typing.','no')}});
+ return fbChain}
+function fbReset(){fbDraft=null;$('#fbtext').value=''}
+$('#fbtext').addEventListener('input',fbQueue);
+$('#fbname').addEventListener('input',()=>{if(fbDraft||$('#fbtext').value.trim())fbQueue();else LS.set('coc-name',$('#fbname').value.trim().slice(0,80))});
+function fbWho(){const n=LS.get('coc-name','');$('#fbwhon').textContent=n;$('#fbwho').hidden=!n;$('#fbnamef').hidden=!!n}
+function fbShow(open){if(!open&&$('#fbd').classList.contains('open')){fbFlush().then(fbReset)}
+ $('#fbd').classList.toggle('open',open);$('#fbscrim').classList.toggle('open',open);$('#fbd').setAttribute('aria-hidden',!open);if(open){fbOn();fbWho();$('#fbtext').focus()}}
+async function fbAct(a,b){
+ if(a==='fbopen'){await fbFlush();fbReset();fbT=b.dataset.t||'General comment';fbMsg('');fbShow(true)}
+ else if(a==='fbclose')fbShow(false);
+ else if(a==='fbchg'){$('#fbwho').hidden=true;$('#fbnamef').hidden=false;$('#fbname').focus()}
+ else if(a==='fbcopy'){const t=$('#fbtext').value.trim();if(!t)return;const txt=`${fbFrame(cur)} · ${fbT}\n${t}`;try{await navigator.clipboard.writeText(txt);toast('Comment copied')}catch(_){toast('Copy was blocked; select the text and copy it')}}
+ else if(a==='fbdel'){const id=b.dataset.v;if(fbDraft&&fbDraft.id===id){clearTimeout(fbTimer);fbReset()}mine=mine.filter(x=>x.id!==id);LS.set('coc-mine',mine);fbRender();
+  try{await fbSend({action:'delete',id});toast('Comment deleted')}catch(_){toast('Removed here; the sheet couldn’t be reached')}}
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#fbd').classList.contains('open'))fbShow(false)});
+fbRender();
+}
+</script>
+</body>
+</html>
